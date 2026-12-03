@@ -38,3 +38,20 @@ What it does
 Works offline: once opened with internet, the app keeps a copy and plays without Wi-Fi.
 
 Stats are saved in the browser on each device. Link nicknames (e.g. Dad, Daddy, Dr Mark as Mark) in Settings so all their games count together. Back up stats in Settings (the gear tab, which also has the colours, caller, TV link and scoring options) (a gentle reminder appears about once a month). They don't sync between devices, and clearing Safari's website data deletes them.
+
+---
+
+## Development
+
+The app has no build step: `index.html` is the whole scorer and `tv.html` the TV scoreboard. Edit them directly.
+
+**Tests.** Automated tests in `tests/` check the scoring rules (X01 busts and double out, every checkout route, Cricket, Killer and the party games) and tap through real games on phone and iPad screen sizes. They run on every pull request through GitHub Actions. To run them on your own computer you need Node.js 22:
+
+```
+npm ci
+npx playwright install chromium
+node scripts/check-syntax.js
+npx playwright test
+```
+
+**Releasing.** Raise the version in both `index.html` (`APP_VERSION`) and `version.json` together; a test checks they match, and the in-app update banner relies on it. Bump `CACHE` in `sw.js` whenever `sw.js` changes. Keep `tv.html` to old-style JavaScript (no `=>`, `let`/`const` or template strings) so older smart-TV browsers can run it; `scripts/check-syntax.js` checks this.
