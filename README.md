@@ -21,7 +21,9 @@ Android (Chrome)
 
 What it does
 
-	•	Games: X01 (501, 301 or custom; double out; legs or sets), Killer (2–8 players), Cricket, Around the Clock, Shanghai, and Knockout nights (3–16 players, X01 or Cricket matches, draw on the TV). Stats for X01, practice, Cricket, Shanghai, Around the Clock and Killer.
+	•	Games: X01 (501, 301 or custom; double out; legs or sets), Killer (2–8 players), Cricket, Around the Clock, Shanghai, Bob's 27, Halve-It, Count-Up, and Knockout nights (3–16 players, X01 or Cricket matches, draw on the TV). Stats for every game.
+	•	Match history: every finished game is listed on the Stats tab. Tap one for a match report (averages, 180s, checkout %, high out, best leg) and share it by message or email.
+	•	CSV export and import: in Settings, export your stats to open in Excel, Numbers or Google Sheets, and import a CSV back on this or another device.
 	•	Handicap start scores, a bull-off for the throw, head-to-head records, and optional voice scoring (tap the microphone and say "treble twenty", "sixty", "next").
 	•	TV scoreboard: on the TV's web browser (or a laptop or tablet) open https://bezoon5.github.io/HopkinsDarts/tv.html (a light page made for TV browsers), then scan its QR code with the phone camera, or tap the TV button (top left of the home screen) and type its 6-digit code. The TV follows the game live and remembers the code. Turn an iPad or iPhone sideways for a scoreboard-and-keypad layout that works well with AirPlay mirroring.
 	•	Practice mode with targets.
@@ -38,6 +40,22 @@ What it does
 Works offline: once opened with internet, the app keeps a copy and plays without Wi-Fi.
 
 Stats are saved in the browser on each device. Link nicknames (e.g. Dad, Daddy, Dr Mark as Mark) in Settings so all their games count together. Back up stats in Settings (the gear tab, which also has the colours, caller, TV link and scoring options) (a gentle reminder appears about once a month). They don't sync between devices, and clearing Safari's website data deletes them.
+
+---
+
+## Privacy
+
+Darts App has no accounts, adverts, analytics or cookies, and nothing is uploaded to a server we run.
+
+- **Stats and games** are saved only in this browser on this device (local storage). Back ups and CSV exports are files you save yourself.
+- **TV scoreboard:** while a TV is linked, player names and scores are sent through free public relays (HiveMQ, EMQX and Eclipse) under your 6-digit code, so the TV can follow the game. Nothing else is sent, and nothing is sent when no TV is linked.
+- **Camera scoring:** video is processed on the device and never leaves it, unless you choose to save or share a test clip.
+- **Voice scoring:** uses the browser's own speech recognition. Depending on the browser, Apple or Google may process the audio to turn it into text.
+- **Fonts** load from Google Fonts when online, which lets Google see that a device opened the page.
+
+## Licence
+
+Copyright © 2026 Bezoon5. All rights reserved. See [LICENSE](LICENSE).
 
 ---
 
