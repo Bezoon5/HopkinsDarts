@@ -22,6 +22,7 @@ Android (Chrome)
 What it does
 
 	•	Games: X01 (501, 301 or custom; double out; legs or sets), Killer (2–8 players), Cricket, Around the Clock, Shanghai, Bob's 27, Halve-It, Count-Up, and Knockout nights (3–16 players, X01 or Cricket matches, draw on the TV). Stats for every game.
+	•	Share the app: Settings › Share the app shows a QR code other players can scan to open the scorer on their own phone (made on the device, so it works offline), plus a Share link button.
 	•	Match history: every finished game is listed on the Stats tab. Tap one for a match report (averages, 180s, checkout %, high out, best leg) and share it by message or email.
 	•	CSV export and import: in Settings, export your stats to open in Excel, Numbers or Google Sheets, and import a CSV back on this or another device.
 	•	Handicap start scores, a bull-off for the throw, head-to-head records, and optional voice scoring (tap the microphone and say "treble twenty", "sixty", "next").
