@@ -194,6 +194,32 @@ test.describe('release housekeeping', () => {
     await p.goto(page('index.html'));
     expect(await p.evaluate(() => APP_VERSION)).toBe(published);
   });
+
+  test('the TV page has the same version (or an idle TV keeps reloading itself)', () => {
+    const fs = require('fs');
+    const published = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8')).version;
+    const tv = fs.readFileSync(path.join(ROOT, 'tv.html'), 'utf8').match(/var VER='([^']*)'/)[1];
+    expect(tv).toBe(published);
+  });
+});
+
+test.describe('colour schemes', () => {
+  test('a new device starts on Claret and Blue', async ({ page: p }) => {
+    await p.goto(page('index.html'));
+    expect(await p.evaluate(() => document.documentElement.dataset.theme)).toBe('villa');
+  });
+
+  test('the scorer sends its colour scheme to the TV', async ({ page: p }) => {
+    await openApp(p);
+    const th = await p.evaluate(() => { let sent; window.tvNetSend = (d) => { sent = d; }; applyTheme('neon'); tvPost(); return sent && sent.th; });
+    expect(th).toBe('neon');
+  });
+
+  test('the TV page takes the colour scheme from the scorer', async ({ page: p }) => {
+    await p.goto(page('tv.html'));
+    await p.evaluate(() => new BroadcastChannel('dartsapp-tv').postMessage({ k: 'snap', id: 'x' + Math.random(), t: Date.now(), live: false, th: 'chalk' }));
+    await expect(p.locator('html')).toHaveAttribute('data-theme', 'chalk');
+  });
 });
 
 test.describe("Bob's 27, Halve-It and Count-Up", () => {

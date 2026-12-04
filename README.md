@@ -26,14 +26,14 @@ What it does
 	•	Match history: every finished game is listed on the Stats tab. Tap one for a match report (averages, 180s, checkout %, high out, best leg) and share it by message or email.
 	•	CSV export and import: in Settings, export your stats to open in Excel, Numbers or Google Sheets, and import a CSV back on this or another device.
 	•	Handicap start scores, a bull-off for the throw, head-to-head records, and optional voice scoring (tap the microphone and say "treble twenty", "sixty", "next").
-	•	TV scoreboard: on the TV's web browser (or a laptop or tablet) open https://bezoon5.github.io/HopkinsDarts/tv.html (a light page made for TV browsers), then scan its QR code with the phone camera, or tap the TV button (top left of the home screen) and type its 6-digit code. The TV follows the game live and remembers the code. Turn an iPad or iPhone sideways for a scoreboard-and-keypad layout that works well with AirPlay mirroring.
+	•	TV scoreboard: on the TV's web browser (or a laptop or tablet) open **https://tinyurl.com/4jtf327r** (a short link to https://bezoon5.github.io/HopkinsDarts/tv.html, a light page made for TV browsers), then scan its QR code with the phone camera, or tap the TV button (top left of the home screen) and type its 6-digit code. The TV follows the game live, remembers the code, and matches whichever colour scheme the scorer is using. Turn an iPad or iPhone sideways for a scoreboard-and-keypad layout that works well with AirPlay mirroring.
 	•	Practice mode with targets.
 	•	Stats: PPR, first 9, checkout %, 60+/100+/140+/180 and heat maps.
 	•	Checkout guide for 170 and under, plus a full checkout chart.
 	•	Scoring: tap the keypad, tap the dartboard, or use a camera.
 	•	Caller voice with a choice of voices and a volume control.
-	•	Twenty-four colour schemes, in groups: switch under Colours in Settings (the gear).
-	•	Classic: Royal Blue, Claret and Blue, Red and Gold, Red and Navy, Irish, Union Jack
+	•	Twenty-four colour schemes, in groups: switch under Colours in Settings (the gear). Claret and Blue is the default.
+	•	Classic: Claret and Blue, Royal Blue, Red and Gold, Red and Navy, Irish, Union Jack
 	•	Flair: Lime, Neon, Snakeskin (snake scales and rainbow doubles), Bling (gold shimmer and a crown), Dutch Orange, Ice Blue (frosted cards), Pink Palace, Tartan
 	•	Venues: Oche Classic (mahogany, brass and cream), Stage Lights (spotlights on deep red and black), Snooker Hall (baize green, walnut and gold), Chalk (chalk on a blackboard)
 	•	Retro and fun: Arcade, Teletext, Vaporwave, Christmas (with falling snow), Coral Coast (coral, violet, lagoon and tangerine with a sunset sky), Retro 80s
@@ -73,4 +73,4 @@ node scripts/check-syntax.js
 npx playwright test
 ```
 
-**Releasing.** Raise the version in both `index.html` (`APP_VERSION`) and `version.json` together; a test checks they match, and the in-app update banner relies on it. Bump `CACHE` in `sw.js` whenever `sw.js` changes. Keep `tv.html` to old-style JavaScript (no `=>`, `let`/`const` or template strings) so older smart-TV browsers can run it; `scripts/check-syntax.js` checks this.
+**Releasing.** Raise the version in `index.html` (`APP_VERSION`), `tv.html` (`VER` and the "Version" line) and `version.json` together; a test checks they match, and the in-app update banner relies on it. Bump `CACHE` in `sw.js` whenever `sw.js` changes. Keep `tv.html` to old-style JavaScript (no `=>`, `let`/`const` or template strings) so older smart-TV browsers can run it; `scripts/check-syntax.js` checks this.
