@@ -26,6 +26,7 @@ async function openApp(p) {
 async function startGame(p, game = 'x01') {
   await openApp(p);
   await p.locator(`#modeSeg button[data-v="${game}"]`).click();
+  await p.locator('#wizNext').click();
   await p.locator('#startGame').click();
   await expect(p.locator('#play')).toBeVisible();
 }
@@ -36,7 +37,7 @@ const x01 = (p) => p.evaluate(() => { const s = deriveLeg(S.match); return { rem
 test.describe('pages load', () => {
   test('scorer opens on the splash and reaches the home screen', async ({ page: p }) => {
     await openApp(p);
-    await expect(p.locator('#startGame')).toBeVisible();
+    await expect(p.locator('#modeSeg')).toBeVisible();
   });
 
   test('TV scoreboard shows a 6-digit link code', async ({ page: p }) => {
@@ -185,6 +186,66 @@ test.describe('other games start and score', () => {
       expect(await p.evaluate(() => S.mode)).toBe(g === 'killer' ? 'killer' : 'party');
     });
   }
+});
+
+test.describe('start screen in three steps', () => {
+  test('game, then rules, then players, with Back on each step', async ({ page: p }) => {
+    await openApp(p);
+    await expect(p.locator('#wizTitle')).toHaveText('Choose a game');
+    await expect(p.locator('#startGame')).toBeHidden();
+    await expect(p.locator('#crOpts')).toBeHidden();
+    await p.locator('#modeSeg button[data-v="cricket"]').click();
+    await expect(p.locator('#wizTitle')).toHaveText('Set the rules');
+    await expect(p.locator('#wizStep')).toContainText('Cricket');
+    await expect(p.locator('#crOpts')).toBeVisible();
+    await expect(p.locator('#modeSeg')).toBeHidden();
+    await expect(p.locator('#plist')).toBeHidden();
+    await p.locator('#wizNext').click();
+    await expect(p.locator('#wizTitle')).toHaveText("Who's playing?");
+    await expect(p.locator('#plist')).toBeVisible();
+    await expect(p.locator('#startGame')).toBeVisible();
+    await p.locator('#wizBack').click();
+    await expect(p.locator('#wizTitle')).toHaveText('Set the rules');
+    await p.locator('#wizBack').click();
+    await expect(p.locator('#modeSeg')).toBeVisible();
+  });
+
+  test('all nine games fit on a phone screen without scrolling', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 664 } });
+    const p = await ctx.newPage();
+    await openApp(p);
+    const box = await p.locator('#modeSeg button[data-v="ko"]').boundingBox();
+    expect(box.y + box.height).toBeLessThanOrEqual(664);
+    await ctx.close();
+  });
+});
+
+test.describe('screen tweaks (Dec 2026)', () => {
+  test('cricket keypad shows only 20 to 15, 25 and the bull', async ({ page: p }) => {
+    await startGame(p, 'cricket');
+    const nums = await p.locator('#kp .k').evaluateAll((ks) => ks.filter((k) => k.offsetParent).map((k) => +k.dataset.n));
+    expect([...new Set(nums)].sort((a, b) => a - b)).toEqual([0, 15, 16, 17, 18, 19, 20, 25]);
+    await expect(p.locator('#kp .k[data-n="14"]').first()).toBeHidden();
+  });
+
+  test('X01 keeps the full keypad', async ({ page: p }) => {
+    await startGame(p);
+    await expect(p.locator('#kp .k[data-n="14"][data-m="1"]').first()).toBeVisible();
+  });
+
+  test('killer: hit circles sit above the hearts and get crossed off', async ({ page: p }) => {
+    await startGame(p, 'killer');
+    await tap(p, 20, 1); await tap(p, 7, 1); // numbers
+    await tap(p, 20, 1);
+    const order = await p.locator('.kcard').first().evaluate((c) => [...c.querySelector('.kinfo').children].map((x) => x.className));
+    expect(order.indexOf('kprog')).toBeLessThan(order.indexOf('klives'));
+    await expect(p.locator('.kcard').first().locator('.kpts i.p')).toHaveCount(1);
+  });
+
+  test('empty dart slots show a bullseye outline, not a dart', async ({ page: p }) => {
+    await startGame(p);
+    await expect(p.locator('#strip .dslot svg.bullo')).toHaveCount(3);
+  });
 });
 
 test.describe('release housekeeping', () => {
