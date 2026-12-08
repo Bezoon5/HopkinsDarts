@@ -171,7 +171,7 @@ html.tvm body>*:not(#tv):not(script){display:none!important}
 #tv .kcard{padding:18px;gap:18px;border-radius:16px;border-width:3px}
 #tv .knum{width:120px;height:120px;font-size:64px;border-width:4px}
 #tv .kname{font-size:40px}#tv .klives{font-size:34px}#tv .asub{font-size:26px}#tv .aprog{height:18px;border-radius:9px}
-#tv .kpts i{width:22px;height:22px}#tv .kbadge,#tv .kout{font-size:26px;padding:2px 10px}
+#tv .kpts{gap:8px}#tv .kpts i{width:30px;height:30px;border-width:3px}#tv .kbadge,#tv .kout{font-size:26px;padding:2px 10px}
 #tv .kmany .kcard{padding:12px}#tv .kmany .knum{width:90px;height:90px;font-size:46px}#tv .kmany .kname{font-size:30px}
 #tv .crboard{max-height:none;padding:6px}
 #tv .crt{border-spacing:4px}#tv .crt th{font-size:32px;padding:8px 4px;border-radius:10px}
@@ -179,7 +179,7 @@ html.tvm body>*:not(#tv):not(script){display:none!important}
 #tv .crt tr.crpts td{font-size:40px}#tv .crt.many th{font-size:24px}#tv .crt.many td{font-size:34px}
 #tv .strip{min-height:130px;padding:16px 24px 44px;border-bottom:none}
 #tv .dslot{height:100px;max-width:280px;font-size:60px;border-radius:16px;border-width:3px}
-#tv .dslot svg{height:46px}#tv .dslot .tag{font-size:20px;top:-14px;padding:2px 8px}
+#tv .dslot svg{height:46px}#tv .dslot svg.bullo{width:auto;height:60px;opacity:.5}#tv .dslot .tag{font-size:20px;top:-14px;padding:2px 8px}
 #tv .dslot.aim{font-size:48px;border-width:3px}
 #tv .stripcap{font-size:22px;bottom:10px}
 #tv .nextco{font-size:32px;padding:10px 14px;border-width:3px;margin-top:12px}
@@ -429,7 +429,8 @@ html.tvm body>*:not(#tv):not(script){display:none!important}
 .kname{font-size:clamp(17px,4.8vw,24px);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.05}
 .klives{font-size:clamp(15px,4.4vw,22px);line-height:1.1;letter-spacing:1px}.knum svg.tick{width:.8em;height:.8em;display:block}
 .klives .h{font-style:normal;color:#ff4d4d;display:inline-block;width:.95em;height:.95em;vertical-align:-.12em;margin-right:1px}.klives .h svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 0 #000)}.klives .h.x{color:#555;text-shadow:none}
-.kpts{display:inline-flex;gap:4px}.kpts i{width:12px;height:12px;border-radius:50%;border:2px solid var(--gold);display:inline-block}.kpts i.p{background:var(--gold)}
+.kpts{display:inline-flex;gap:4px}.kpts i{position:relative;width:12px;height:12px;border-radius:50%;border:2px solid var(--gold);background:var(--gold);display:inline-block}.kpts i.p{background:rgba(var(--gold-rgb),.35)}.kpts i.p:before,.kpts i.p:after{content:"";position:absolute;left:50%;top:50%;width:150%;height:24%;min-height:2px;background:var(--cream);box-shadow:0 0 0 1px var(--black);border-radius:2px;-webkit-transform:translate(-50%,-50%) rotate(45deg);transform:translate(-50%,-50%) rotate(45deg)}.kpts i.p:after{-webkit-transform:translate(-50%,-50%) rotate(-45deg);transform:translate(-50%,-50%) rotate(-45deg)}
+.kprog{line-height:1.1;margin:2px 0 3px}
 .kbadge{background:var(--gold);color:var(--ink);font-family:var(--fd);font-weight:400;padding:1px 8px;border-radius:6px;font-size:14px;letter-spacing:.06em}
 .kcard.on .kbadge{background:var(--black);color:var(--gold)}
 .kout{color:#ff7a7a;font-size:14px;letter-spacing:.1em}
@@ -1066,9 +1067,9 @@ window.addEventListener('storage',function(e){if(e.key===P+'tv'||e.key===P+'tvca
 $('tvFull').onclick=function(){var el=document.documentElement;try{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}catch(e){}};
 window.addEventListener('mousemove',function(){tv.className=tv.className.replace(/\s*mouse/,'')+' mouse';clearTimeout(S.mouseT);S.mouseT=setTimeout(function(){tv.className=tv.className.replace(/\s*mouse/,'')},2500)});
 try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(function(){})}catch(e){}
-$('tvUA').textContent='Version 2.20 \u00b7 '+navigator.userAgent;
+$('tvUA').textContent='Version 2.21 \u00b7 '+navigator.userAgent;
 // new version: the TV can't be tapped, so it reloads itself as soon as it's idle (between games)
-var VER='2.20',upd=null;
+var VER='2.21',upd=null;
 function vnum(v){var a=String(v||'').split('.'),o=[];for(var i=0;i<a.length;i++)o.push(parseInt(a[i],10)||0);return o}
 function vnewer(a,b){var x=vnum(a),y=vnum(b),n=Math.max(x.length,y.length);for(var i=0;i<n;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false}
 function updGo(){if(upd&&/\bidle\b/.test(tv.className))location.replace(location.pathname+'?tv='+code+'&v='+encodeURIComponent(upd))}

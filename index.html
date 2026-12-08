@@ -137,6 +137,34 @@ select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/s
 .addp{width:100%;padding:10px;border:2px dashed var(--goldd);border-radius:10px;font-size:18px;color:var(--goldd)}
 .cta{width:100%;background:var(--gold);color:var(--ink);font-family:var(--fd);font-weight:400;font-size:32px;padding:12px 10px 14px;border-radius:14px;margin-top:4px;border:3px solid var(--black);box-shadow:0 5px 0 var(--black);text-transform:uppercase}
 .cta:active{transform:translateY(4px);box-shadow:0 1px 0 var(--black)}
+/* start screen in three steps: game, then rules, then players */
+#vPlay:not([data-step="1"]) .ws1,#vPlay:not([data-step="2"]) .ws2,#vPlay:not([data-step="3"]) .ws3{display:none!important}
+#vPlay.wsin>*{animation:wsin .22s ease-out}
+@keyframes wsin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+#vPlay.wsback>*{animation:wsback .22s ease-out}
+@keyframes wsback{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.wiz{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;margin:0 0 14px}
+.wizback{width:48px;height:48px;border-radius:12px;background:var(--black);color:var(--gold);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center}
+.wizback svg{width:26px;height:26px}
+#vPlay[data-step="1"] .wizback{visibility:hidden}
+.wizt{text-align:center;min-width:0;line-height:1.1}
+.wizt small{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wizt b{display:block;font-family:var(--fd);font-weight:400;font-size:clamp(24px,7vw,32px);color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 0 var(--black)}
+.wizdots{display:flex;justify-content:center;gap:6px}
+.wizdots i{width:10px;height:10px;border-radius:50%;border:2px solid var(--gold);background:transparent}
+#vPlay[data-step="1"] .wizdots i:nth-child(-n+1),#vPlay[data-step="2"] .wizdots i:nth-child(-n+2),#vPlay[data-step="3"] .wizdots i{background:var(--gold)}
+/* step 1: the games as a 3 by 3 grid of tiles, so they all fit without scrolling */
+#vPlay .gcard.ws1>.glabel{display:none}
+#vPlay #modeSeg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:none;border:none;border-radius:0;overflow:visible;margin:0}
+#vPlay #modeSeg button{flex-direction:column;justify-content:flex-start!important;align-items:center!important;gap:8px;text-align:center;padding:14px 4px 12px;min-height:clamp(96px,26vw,128px);border:2px solid var(--black);border-radius:12px;background:#fff;box-shadow:0 3px 0 var(--black)}
+#vPlay #modeSeg button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--black)}
+#vPlay #modeSeg button.on{background:var(--red)}
+#vPlay #modeSeg .gi{flex:0 0 auto;width:clamp(40px,11vw,52px);height:clamp(40px,11vw,52px);border-radius:12px}
+#vPlay #modeSeg .gi svg{width:62%;height:62%}
+#vPlay #modeSeg button>span{flex:0 0 auto;width:100%;white-space:nowrap;line-height:1.05;min-height:2.1em;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 2px}
+/* Next and Start stay in reach at the bottom of the screen */
+#wizNext,#startGame{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:4}
+#wizNext{margin:0 0 6px}
 /* ======= TV SCOREBOARD (opened with ?tv=1) ======= */
 .tvopen{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 0;padding:10px;border-radius:12px;background:var(--gold);color:var(--ink);border:2px solid var(--black);font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .tvopen svg{width:24px;height:24px}
@@ -181,7 +209,7 @@ html.tvm body>*:not(#tv):not(script){display:none!important}
 #tv .kcard{padding:18px;gap:18px;border-radius:16px;border-width:3px}
 #tv .knum{width:120px;height:120px;font-size:64px;border-width:4px}
 #tv .kname{font-size:40px}#tv .klives{font-size:34px}#tv .asub{font-size:26px}#tv .aprog{height:18px;border-radius:9px}
-#tv .kpts i{width:22px;height:22px}#tv .kbadge,#tv .kout{font-size:26px;padding:2px 10px}
+#tv .kpts{gap:8px}#tv .kpts i{width:30px;height:30px;border-width:3px}#tv .kbadge,#tv .kout{font-size:26px;padding:2px 10px}
 #tv .kmany .kcard{padding:12px}#tv .kmany .knum{width:90px;height:90px;font-size:46px}#tv .kmany .kname{font-size:30px}
 #tv .crboard{max-height:none;padding:6px}
 #tv .crt{border-spacing:4px}#tv .crt th{font-size:32px;padding:8px 4px;border-radius:10px}
@@ -189,7 +217,7 @@ html.tvm body>*:not(#tv):not(script){display:none!important}
 #tv .crt tr.crpts td{font-size:40px}#tv .crt.many th{font-size:24px}#tv .crt.many td{font-size:34px}
 #tv .strip{min-height:130px;padding:16px 24px 44px;border-bottom:none}
 #tv .dslot{height:100px;max-width:280px;font-size:60px;border-radius:16px;border-width:3px}
-#tv .dslot svg{height:46px}#tv .dslot .tag{font-size:20px;top:-14px;padding:2px 8px}
+#tv .dslot svg{height:46px}#tv .dslot svg.bullo{height:60px}#tv .dslot .tag{font-size:20px;top:-14px;padding:2px 8px}
 #tv .dslot.aim{font-size:48px;border-width:3px}
 #tv .stripcap{font-size:22px;bottom:10px}
 #tv .nextco{font-size:32px;padding:10px 14px;border-width:3px;margin-top:12px}
@@ -293,7 +321,7 @@ html.tvm body>*:not(#tv):not(script){display:none!important}
 @media (max-width:360px){.mpill button{padding:5px 6px}.ptop .cambtn{flex-basis:36px}}
 .strip{background:var(--red3);min-height:60px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3%;flex:0 0 auto;padding:6px 8px 17px;border-bottom:2px solid #000;position:relative}
 .dslot{width:28%;max-width:150px;height:46px;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:26px;border-radius:10px;position:relative}
-.dslot svg{width:100%;height:24px;opacity:.55}
+.dslot svg{width:100%;height:24px;opacity:.55}.dslot svg.bullo{width:auto;height:30px;opacity:.5}
 .dslot.m1{background:var(--cream);color:var(--ink);border:2px solid #000}
 .dslot.m2{background:var(--gold);color:var(--ink);border:2px solid #000}
 .dslot.m3{background:var(--red);color:var(--cream);border:2px solid var(--gold);text-shadow:1.200px 0.000px 0 var(--black), 0.971px 0.705px 0 var(--black), 0.371px 1.141px 0 var(--black), -0.371px 1.141px 0 var(--black), -0.971px 0.705px 0 var(--black), -1.200px 0.000px 0 var(--black), -0.971px -0.705px 0 var(--black), -0.371px -1.141px 0 var(--black), 0.371px -1.141px 0 var(--black), 0.971px -0.705px 0 var(--black), 0 2px 0 var(--black)}
@@ -356,6 +384,21 @@ html.tvm body>*:not(#tv):not(script){display:none!important}
 @media (max-height:740px){.k .kb,.k.d small,.k.t small{display:none}.kband{padding:1px 0 0;font-size:11px}.pmain{min-height:112px}}
 .k.x{background:var(--char2);color:var(--cream);font-size:clamp(18px,5.4vw,28px)}
 .k.flash{filter:brightness(.75)}
+/* cricket: only the numbers in play, bigger keys, and the scoreboard gets the room back */
+.kp .kcrk{display:none}
+#play.crk .kp .kstd{display:none}
+#play.crk .kp .kr.kcrk{display:grid;grid-template-columns:repeat(6,1fr);flex:1.3}
+#play.crk .kp .kband.kcrk{display:flex}
+#play.crk .kp .kr.top{flex:1.3}
+#play.crk .k{font-size:clamp(18px,min(7.4vw,4.8vh),40px);border-radius:10px}
+#play.crk .k.x{font-size:clamp(17px,min(6vw,4vh),30px)}
+@media not all and (orientation:landscape) and (min-width:700px){
+  #play.crk>.crboard{flex:0 0 auto;max-height:none}
+  #play.crk:not(.bdin)>.inp{flex:1 1 auto;min-height:0}
+  #play.crk .crt td,#play.crk .crt tr.crpts td{height:clamp(22px,4.2vh,46px);padding:0;line-height:1;font-size:clamp(15px,min(5vw,3.6vh),26px)}
+  #play.crk .crt th{padding:2px;font-size:clamp(13px,min(3.8vw,3vh),20px)}
+  #play.crk .crt .cm svg{width:1.15em;height:1.15em}
+}
 .bot{display:flex;height:clamp(60px,9vh,86px);flex:0 0 auto;border-top:3px solid var(--gold);padding-bottom:env(safe-area-inset-bottom);background:var(--black)}
 .bot .undo{flex:0 0 30%;display:flex;align-items:center;justify-content:center;border-right:3px solid var(--gold);color:var(--gold);gap:6px;font-size:16px}
 .bot .undo svg{width:34px;height:24px}
@@ -439,7 +482,8 @@ html.tvm body>*:not(#tv):not(script){display:none!important}
 .kname{font-size:clamp(17px,4.8vw,24px);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.05}
 .klives{font-size:clamp(15px,4.4vw,22px);line-height:1.1;letter-spacing:1px}.knum svg.tick{width:.8em;height:.8em;display:block}
 .klives .h{font-style:normal;color:#ff4d4d;display:inline-block;width:.95em;height:.95em;vertical-align:-.12em;margin-right:1px}.klives .h svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 0 #000)}.klives .h.x{color:#555;text-shadow:none}
-.kpts{display:inline-flex;gap:4px}.kpts i{width:12px;height:12px;border-radius:50%;border:2px solid var(--gold);display:inline-block}.kpts i.p{background:var(--gold)}
+.kpts{display:inline-flex;gap:4px}.kpts i{position:relative;width:12px;height:12px;border-radius:50%;border:2px solid var(--gold);background:var(--gold);display:inline-block}.kpts i.p{background:rgba(var(--gold-rgb),.35)}.kpts i.p::before,.kpts i.p::after{content:"";position:absolute;left:50%;top:50%;width:150%;height:24%;min-height:2px;background:var(--cream);box-shadow:0 0 0 1px var(--black);border-radius:2px;transform:translate(-50%,-50%) rotate(45deg)}.kpts i.p::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.kprog{line-height:1.1;margin:2px 0 3px}
 .kbadge{background:var(--gold);color:var(--ink);font-family:var(--fd);font-weight:400;padding:1px 8px;border-radius:6px;font-size:14px;letter-spacing:.06em}
 .kcard.on .kbadge{background:var(--black);color:var(--gold)}
 .kout{color:#ff7a7a;font-size:14px;letter-spacing:.1em}
@@ -704,14 +748,15 @@ html[data-theme="ukflag"] #home{background:linear-gradient(90deg,transparent cal
   </div>
 
   <div class="hbody" id="vPlay">
-    <div id="bkNudge" class="nudge hidden"><div class="ntxt"><b>Time for a stats backup?</b><span id="bkNudgeWhy">It's been a month or so. A copy in Files keeps your stats safe if this device is lost or reset.</span></div><div class="nbtns"><button id="bkNow" class="cta dark">Back up</button><button id="bkLater" class="cta ghost">Later</button></div></div>
-    <button id="resumeBtn" class="cta dark hidden" style="margin:0 0 14px">Resume game</button>
-    <button id="koResume" class="cta dark hidden" style="margin:0 0 14px">Back to the knockout</button>
-    <div class="gcard">
+    <div class="wiz" id="wiz"><button class="wizback" id="wizBack" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="wizt"><small id="wizStep">Step 1 of 3</small><b id="wizTitle">Choose a game</b></div><div class="wizdots" aria-hidden="true"><i></i><i></i><i></i></div></div>
+    <div id="bkNudge" class="nudge hidden ws1"><div class="ntxt"><b>Time for a stats backup?</b><span id="bkNudgeWhy">It's been a month or so. A copy in Files keeps your stats safe if this device is lost or reset.</span></div><div class="nbtns"><button id="bkNow" class="cta dark">Back up</button><button id="bkLater" class="cta ghost">Later</button></div></div>
+    <button id="resumeBtn" class="cta dark hidden ws1" style="margin:0 0 14px">Resume game</button>
+    <button id="koResume" class="cta dark hidden ws1" style="margin:0 0 14px">Back to the knockout</button>
+    <div class="gcard ws1">
       <div class="glabel">Game</div>
-      <div class="seg2 modeseg" id="modeSeg"><button data-v="x01"><i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></i><span>X01</span></button><button data-v="killer"><i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5s-6.5-4-8.3-8C2.4 8.6 4.1 5.2 7.3 5.2c1.9 0 3.2 1 4.7 2.8 1.5-1.8 2.8-2.8 4.7-2.8 3.2 0 4.9 3.4 3.6 6.3-1.8 4-8.3 8-8.3 8z"/><path d="M12 9.5v6M9 12.5h6"/></svg></i><span>Killer</span></button><button data-v="cricket"><i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/></svg></i><span>Cricket</span></button><button data-v="atc"><i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></i><span>Around the Clock</span></button><button data-v="shanghai"><i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21L6 4.55A17.5 17.5 0 0 1 18 4.55Z"/><path d="M7.9 9.7A12 12 0 0 1 16.1 9.7"/><path d="M9.6 14.4A7 7 0 0 1 14.4 14.4"/></svg></i><span>Shanghai</span></button><button data-v="bobs"><i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6.5"/><path d="M9.1 3.5A9 9 0 0 1 14.9 3.5L14.1 6A6.5 6.5 0 0 0 9.9 6Z" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></i><span>Bob's 27</span></button><button data-v="halveit"><i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg></i><span>Halve-It</span></button><button data-v="countup"><i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V14M10 20V9M16 20V12M22 20V4"/><path d="M2 20h21"/></svg></i><span>Count-Up</span></button><button data-v="ko"><i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v2H8v-2h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1.2 1.8A5 5 0 0 1 7 8V7zm10 0v1c0 .6-.1 1.2-.2 1.8A2 2 0 0 0 18 8V7h-1zM6 20h12v2H6z"/></svg></i><span>Knockout</span></button></div>
+      <div class="seg2 modeseg" id="modeSeg"><button data-v="x01"><i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></i><span>X01</span></button><button data-v="killer"><i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5s-6.5-4-8.3-8C2.4 8.6 4.1 5.2 7.3 5.2c1.9 0 3.2 1 4.7 2.8 1.5-1.8 2.8-2.8 4.7-2.8 3.2 0 4.9 3.4 3.6 6.3-1.8 4-8.3 8-8.3 8z"/><path d="M12 9.5v6M9 12.5h6"/></svg></i><span>Killer</span></button><button data-v="cricket"><i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/></svg></i><span>Cricket</span></button><button data-v="atc"><i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></i><span>Around<br>the Clock</span></button><button data-v="shanghai"><i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21L6 4.55A17.5 17.5 0 0 1 18 4.55Z"/><path d="M7.9 9.7A12 12 0 0 1 16.1 9.7"/><path d="M9.6 14.4A7 7 0 0 1 14.4 14.4"/></svg></i><span>Shanghai</span></button><button data-v="bobs"><i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6.5"/><path d="M9.1 3.5A9 9 0 0 1 14.9 3.5L14.1 6A6.5 6.5 0 0 0 9.9 6Z" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></i><span>Bob's 27</span></button><button data-v="halveit"><i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg></i><span>Halve-It</span></button><button data-v="countup"><i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V14M10 20V9M16 20V12M22 20V4"/><path d="M2 20h21"/></svg></i><span>Count-Up</span></button><button data-v="ko"><i class="gi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v2H8v-2h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1.2 1.8A5 5 0 0 1 7 8V7zm10 0v1c0 .6-.1 1.2-.2 1.8A2 2 0 0 0 18 8V7h-1zM6 20h12v2H6z"/></svg></i><span>Knockout</span></button></div>
     </div>
-    <div class="gcard">
+    <div class="gcard ws2">
       <div class="glabel" id="optTitle">Options</div>
       <div id="koOpts" class="hidden">
         <div class="rules">Everyone goes into the draw. Win your match to go through; lose and you're out. The last player standing is the champion. If the numbers don't divide evenly, some players get a bye into round 2.</div>
@@ -769,15 +814,16 @@ html[data-theme="ukflag"] #home{background:linear-gradient(90deg,transparent cal
       <div class="lrow"><span>Handicap<small id="hcapHint">everyone starts on the same score</small></span><button class="tog" id="hcapToggle" aria-label="Handicap start scores"></button></div>
       </div>
     </div>
-    <div class="gcard">
+    <button id="wizNext" class="cta ws2">Next: players</button>
+    <div class="gcard ws3">
       <div class="glabel">Players</div><p class="chint" id="porderHint">Hold a name and slide it to change the order.</p>
       <div id="plist"></div>
       <button class="addp" id="addPlayer">+ Add player</button>
       <p class="h2hnote" id="h2hNote"></p>
       <div id="pastWrap"><div class="flabel">Past players</div><p class="chint">Tap a name to add or remove them. Stats build up under each name; link nicknames in Settings.</p><div id="pastP"></div></div>
     </div>
-    <button id="startGame" class="cta">Start game</button>
-    <p class="foot">Tip: in Safari tap Share, then Add to Home Screen, to use Darts App like an app.</p>
+    <button id="startGame" class="cta ws3">Start game</button>
+    <p class="foot ws1">Tip: in Safari tap Share, then Add to Home Screen, to use Darts App like an app.</p>
   </div>
 
   <div class="hbody hidden" id="vPractice">
@@ -972,7 +1018,8 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let toastT;function toast(msg,cls='',ms=1500){const t=$('#toast');t.textContent=msg;t.className='toast show '+cls;clearTimeout(toastT);toastT=setTimeout(()=>t.className='toast',ms)}
 const FONT='"Zilla Slab",Rockwell,Georgia,serif',FONTD='"Alfa Slab One",Rockwell,Georgia,serif';
-const DART_SVG=`<svg viewBox="0 0 160 26" aria-hidden="true"><path d="M2 13 L22 12 L22 14Z" style="fill:var(--goldl)"/><path d="M22 11.2 C40 10.5 62 10.8 74 11.5 L74 14.5 C62 15.2 40 15.5 22 14.8Z" style="fill:var(--gold)"/><rect x="74" y="11.8" width="40" height="2.4" style="fill:var(--gold)"/><path d="M112 13 L128 3 L156 4 L150 13 L156 22 L128 23Z" style="fill:var(--goldd)"/></svg>`;
+// empty dart slot: a plain bullseye outline
+const DART_SVG=`<svg class="bullo" viewBox="0 0 24 24" fill="none" stroke-width="1.6" aria-hidden="true" style="stroke:var(--gold)"><circle cx="12" cy="12" r="10.6"/><circle cx="12" cy="12" r="6.4"/><circle cx="12" cy="12" r="2.4"/></svg>`;
 const multName=m=>['MISS','SINGLE','DOUBLE','TREBLE'][m];
 
 /* ---------- board geometry (mm, y up) ---------- */
@@ -1071,11 +1118,12 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 const TARGETS={free:{name:'Free throw',short:'Free',hit:()=>false},bull:{name:'Bull',short:'Bull',hit:k=>k==='SB'||k==='DB'},T20:{name:'Treble 20',short:'T20',hit:k=>k==='T20'},T19:{name:'Treble 19',short:'T19',hit:k=>k==='T19'},T18:{name:'Treble 18',short:'T18',hit:k=>k==='T18'},
   n20:{name:'Any 20',short:'Any 20',hit:k=>/^[SDT]20$/.test(k)},n19:{name:'Any 19',short:'Any 19',hit:k=>/^[SDT]19$/.test(k)},
   D20:{name:'Double 20',short:'D20',hit:k=>k==='D20'},D16:{name:'Double 16',short:'D16',hit:k=>k==='D16'},dbl:{name:'Any double',short:'Any D',hit:k=>k[0]==='D'&&k!=='DB'}};
-function setHome(v){S.home=v;$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+function setHome(v){S.home=v;if(v==='play'){S.step=1;$('#vPlay').classList.remove('wsin','wsback')}$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   ['Play','Practice','Stats','Chart','Settings'].forEach(k=>$('#v'+k).classList.toggle('hidden',k.toLowerCase()!==v));if(v==='settings')renderSettings();
   if(v==='stats')renderStats();if(v==='chart')renderChart();if(v==='play'||v==='practice')renderHome()}
 $('#nav').onclick=e=>{const b=e.target.closest('button'),v=b&&b.dataset.v;if(v)setHome(v)};
-function renderHome(){const st=S.setup;try{bkCheck()}catch{}
+const GNAME={x01:'X01',killer:'Killer',cricket:'Cricket',atc:'Around the Clock',shanghai:'Shanghai',bobs:"Bob's 27",halveit:'Halve-It',countup:'Count-Up',ko:'Knockout'};
+function renderHome(){const st=S.setup;try{bkCheck()}catch{}renderWiz();
   $$('#startSeg button').forEach(b=>b.classList.toggle('on',String(st.start)===b.dataset.v));
   $('#customWrap').classList.toggle('hidden',st.start!=='x01');$('#customStart').value=st.custom;
   $('#dblToggle').classList.toggle('on',st.doubleOut);$('#legVal').textContent=st.legs;{const ns=st.sets||1;$('#setVal').textContent=ns;$('#setHint').textContent=ns>1?'first to '+ns:'off';$('#legLab').textContent=ns>1?'Legs per set':'Legs';$('#legHint').textContent='first to '+st.legs;$('#fmtNote').textContent=ns>1?`Match: first to ${ns} sets, each set first to ${st.legs} leg${st.legs>1?'s':''} (best of ${ns*2-1} sets).`:st.legs>1?`Match: first to ${st.legs} legs (best of ${st.legs*2-1}). Turn Sets on for a sets match.`:''}renderVoice();
@@ -1093,7 +1141,7 @@ function renderHome(){const st=S.setup;try{bkCheck()}catch{}
   $('#kLives').textContent=st.k.lives;$('#kPts').textContent=st.k.pts;$$('#kAssign button').forEach(b=>b.classList.toggle('on',b.dataset.v===st.k.assign));
   $('#kSuicide').classList.toggle('on',st.k.suicide);$('#kDemote').classList.toggle('on',st.k.demote);$('#kMult').classList.toggle('on',st.k.mult);
   $('#plist').innerHTML=st.players.map((p,i)=>`<div class="prow" data-r="${i}">${st.players.length>1?`<span class="grip" aria-label="Hold and drag to change the order">${i+1}<i></i><i></i></span>`:''}<input data-i="${i}" value="${esc(p)}" maxlength="14" placeholder="Name" aria-label="Player ${i+1} name">${hcapOn()?hcapSel(i,p):''}${st.players.length>1?`<button data-x="${i}" aria-label="Remove">×</button>`:''}</div>`).join('');
-  $('#optTitle').textContent={x01:'X01',killer:'Killer',cricket:'Cricket',atc:'Around the Clock',shanghai:'Shanghai',bobs:"Bob's 27",halveit:'Halve-It',countup:'Count-Up',ko:'Knockout'}[st.mode]+' options';$('#hcapToggle').classList.toggle('on',!!st.hcap);{const el=$('#h2hNote');const ps=st.players.map((p,i)=>canonName(p,'Player '+(i+1)));let t='';if(st.mode==='x01'&&ps.length===2){const h=h2h(ps[0],ps[1]);t=h.played||h.legs[0]+h.legs[1]?`Head to head: ${ps[0]} ${h.matches[0]}–${h.matches[1]} ${ps[1]} · legs ${h.legs[0]}–${h.legs[1]} · averages ${h.avg[0].toFixed(1)} v ${h.avg[1].toFixed(1)}`:`Head to head: first meeting of ${ps[0]} and ${ps[1]}`}el.textContent=t}$('#bullToggle').classList.toggle('on',!!st.bulloff);{const hs=st.hcap?st.players.map((p,i)=>(st.hstart||{})[canonName(p,'Player '+(i+1)).toLowerCase()]).filter(Boolean):[];$('#hcapHint').textContent=st.hcap?(hs.length?'start scores set beside each name':'choose a start score beside each name'):'everyone starts on the same score'}
+  $('#optTitle').textContent=GNAME[st.mode]+' rules';$('#hcapToggle').classList.toggle('on',!!st.hcap);{const el=$('#h2hNote');const ps=st.players.map((p,i)=>canonName(p,'Player '+(i+1)));let t='';if(st.mode==='x01'&&ps.length===2){const h=h2h(ps[0],ps[1]);t=h.played||h.legs[0]+h.legs[1]?`Head to head: ${ps[0]} ${h.matches[0]}–${h.matches[1]} ${ps[1]} · legs ${h.legs[0]}–${h.legs[1]} · averages ${h.avg[0].toFixed(1)} v ${h.avg[1].toFixed(1)}`:`Head to head: first meeting of ${ps[0]} and ${ps[1]}`}el.textContent=t}$('#bullToggle').classList.toggle('on',!!st.bulloff);{const hs=st.hcap?st.players.map((p,i)=>(st.hstart||{})[canonName(p,'Player '+(i+1)).toLowerCase()]).filter(Boolean):[];$('#hcapHint').textContent=st.hcap?(hs.length?'start scores set beside each name':'choose a start score beside each name'):'everyone starts on the same score'}
   $('#addPlayer').classList.toggle('hidden',st.players.length>=maxPlayers());$('#porderHint').classList.toggle('hidden',st.players.length<2);
   {const inList=new Set(st.players.map(n=>String(SN(normName(n))).toLowerCase())),P=pastPlayers().slice(0,24);
    $('#pastWrap').classList.toggle('hidden',!P.length);
@@ -1158,14 +1206,21 @@ $('#crScore').onclick=e=>{const v=e.target.dataset.v;if(v){S.setup.cr.score=v;sa
 $('#bBull').onclick=()=>{S.setup.bobs.bull=!S.setup.bobs.bull;saveSetup();renderHome()};
 $('#uRounds').onclick=e=>{const v=e.target.dataset.v;if(v){S.setup.cu.rounds=+v;saveSetup();renderHome()}};
 // every game name the same size, as large as the longest one allows ("Around the Clock" sets it on a phone)
-function fitModes(){const sp=$$('#modeSeg button>span');if(!sp.length||!sp[0].offsetParent)return;let f=24;const set=()=>sp.forEach(x=>x.style.fontSize=f+'px');set();
+function fitModes(){const sp=$$('#modeSeg button>span');if(!sp.length||!sp[0].offsetParent)return;let f=22;const set=()=>sp.forEach(x=>x.style.fontSize=f+'px');set();
   while(f>14&&sp.some(x=>x.scrollWidth>x.clientWidth+1)){f-=1;set()}}
 addEventListener('resize',fitModes);try{document.fonts&&document.fonts.ready.then(fitModes)}catch{}
 $('#koGame').onclick=e=>{const v=e.target.dataset.v;if(v){S.setup.ko.game=v;saveSetup();renderHome()}};
 $('#koDraw').onclick=e=>{const v=e.target.dataset.v;if(v){S.setup.ko.draw=v;saveSetup();renderHome()}};
 $('#koFinal').onclick=()=>{S.setup.ko.final=!S.setup.ko.final;saveSetup();renderHome()};
 $('#koResume').onclick=()=>openKO();
-$('#modeSeg').onclick=e=>{const bt=e.target.closest('button');const v=bt&&bt.dataset.v;if(v){S.setup.mode=v;saveSetup();renderHome()}};
+$('#modeSeg').onclick=e=>{const bt=e.target.closest('button');const v=bt&&bt.dataset.v;if(v){S.setup.mode=v;saveSetup();goStep(2)}};
+// the start screen is three short pages: pick the game, set its rules, then choose the players
+function goStep(n){const was=S.step||1;S.step=Math.max(1,Math.min(3,n));const vp=$('#vPlay');vp.classList.remove('wsin','wsback');void vp.offsetWidth;if(S.step!==was)vp.classList.add(S.step>was?'wsin':'wsback');renderHome();window.scrollTo(0,0)}
+function renderWiz(){const n=S.step||1,g=GNAME[S.setup.mode]||'Game';$('#vPlay').dataset.step=n;
+  $('#wizStep').textContent=n===1?'Step 1 of 3':g+' · Step '+n+' of 3';$('#wizTitle').textContent=['Choose a game','Set the rules',"Who's playing?"][n-1];
+  $('#wizBack').setAttribute('aria-label',n===3?'Back to the rules':'Back to the games')}
+$('#wizBack').onclick=()=>goStep((S.step||1)-1);
+$('#wizNext').onclick=()=>goStep(3);
 const kSet=(f,v)=>{S.setup.k[f]=v;saveSetup();renderHome()};
 $('#kLivesM').onclick=()=>kSet('lives',Math.max(1,S.setup.k.lives-1));$('#kLivesP').onclick=()=>kSet('lives',Math.min(9,S.setup.k.lives+1));
 $('#kPtsM').onclick=()=>kSet('pts',Math.max(1,S.setup.k.pts-1));$('#kPtsP').onclick=()=>kSet('pts',Math.min(9,S.setup.k.pts+1));
@@ -1430,8 +1485,8 @@ function renderKiller(){const km=S.killer,st=kDerive(km),n=km.players.length,boa
   board.className='board kboard'+(n>4?' kmany':'');
   board.innerHTML=km.players.map((name,i)=>{const on=(st.assigning?i===st.assignP:i===st.cur)&&!km.over;
     const hearts=Array.from({length:km.lives},(_,k)=>`<i class="${k<st.lives[i]?'h':'h x'}">${HEART_SVG}</i>`).join('');
-    const prog=st.killer[i]?'<b class="kbadge">KILLER</b>':`<span class="kpts">${Array.from({length:km.pts},(_,k)=>`<i class="${k<st.pts[i]?'p':''}"></i>`).join('')}</span>`;
-    return`<div class="kcard ${on?'on':''} ${st.out[i]?'out':''} ${km.winner===i?'win':''}"><div class="knum ol">${st.nums[i]??'?'}</div><div class="kinfo"><div class="kname">${esc(name)}</div><div class="klives">${hearts}</div><div class="kprog">${st.out[i]?'<b class="kout">OUT</b>':prog}</div></div></div>`}).join('');
+    const prog=st.killer[i]?'<b class="kbadge">KILLER</b>':`<span class="kpts" aria-label="${st.pts[i]} of ${km.pts} hits">${Array.from({length:km.pts},(_,k)=>`<i class="${k<st.pts[i]?'p':''}"></i>`).join('')}</span>`;
+    return`<div class="kcard ${on?'on':''} ${st.out[i]?'out':''} ${km.winner===i?'win':''}"><div class="knum ol">${st.nums[i]??'?'}</div><div class="kinfo"><div class="kname">${esc(name)}</div><div class="kprog">${st.out[i]?'<b class="kout">OUT</b>':prog}</div><div class="klives">${hearts}</div></div></div>`}).join('');
   // strip: the current visit, with what each dart did
   const v=killerVisit();
   if(st.assigning){const last=st.aLog[st.aLog.length-1];
@@ -1671,7 +1726,7 @@ function renderStrip(rem,dbl,showHint){const v=stripVisit(),darts=v.darts,left=3
     nx=`<div class="nextco"><b>${esc(nm)}</b> needs ${rem}: ${r?r.route.map(tLabel).join(' · '):'no finish — set up'}</div>`}
   $('#strip').innerHTML=h+(cap?`<div class="stripcap">${cap}</div>`:'')+nx}
 $('#strip').onclick=e=>{const s=e.target.closest('.dslot[data-i]');if(!s)return;const i=+s.dataset.i;S.edit=S.edit===i?null:i;if(S.edit!=null)toast('Pick the correct score');renderPlay()};
-function renderPlay(){const board=$('#board');$('#playTitle').style.fontSize='';$$('#kp .k').forEach(k=>k.classList.remove('kmine','ktarget'));
+function renderPlay(){const board=$('#board');$('#playTitle').style.fontSize='';$('#play').classList.toggle('crk',S.mode==='party'&&!!S.party&&S.party.type==='cricket');$$('#kp .k').forEach(k=>k.classList.remove('kmine','ktarget'));
   if(S.mode==='killer'){renderKiller();if(S.input==='board')renderBoardTap();updateCamUI();fitText($('#nextBtn'));return}
   if(S.mode==='party'){renderParty();if(S.input==='board')renderBoardTap();updateCamUI();fitText($('#nextBtn'));return}
   if(S.mode==='game'&&S.match.bull){renderBull(S.match);if(S.input==='board')renderBoardTap();updateCamUI();fitText($('#nextBtn'));return}
@@ -1698,7 +1753,7 @@ function renderPlay(){const board=$('#board');$('#playTitle').style.fontSize='';
   if(S.input==='board')renderBoardTap();updateCamUI();fitText($('#nextBtn'))}
 
 /* input modes */
-function setInput(t){S.input=t;store.set('dartsapp.input',t);$$('#inMode button').forEach(b=>b.classList.toggle('on',b.dataset.v===t));
+function setInput(t){S.input=t;$('#play').classList.toggle('bdin',t==='board');store.set('dartsapp.input',t);$$('#inMode button').forEach(b=>b.classList.toggle('on',b.dataset.v===t));
   $('#kp').classList.toggle('hidden',t!=='keypad');$('#bp').classList.toggle('hidden',t!=='board');if(t==='board')renderBoardTap()}
 $('#inMode').onclick=e=>{const b=e.target.closest('button');const t=b&&b.dataset.v;if(t)setInput(t)};
 
@@ -1707,8 +1762,10 @@ $('#inMode').onclick=e=>{const b=e.target.closest('button');const t=b&&b.dataset
   let h=`<div class="kr top"><button class="k x" data-n="0" data-m="0">Miss</button><button class="k s" data-n="25" data-m="1">25</button><button class="k d" data-n="25" data-m="2">Bull</button></div>`;
   const bands=[[1,'s','b1','Singles','×1'],[2,'d','b2','Doubles','×2'],[3,'t','b3','Trebles','×3']];
   for(const[m,c,b,lab,x]of bands){h+=`<div class="kband ${b}">${lab} <i>${x}</i></div>`;
-    for(const row of [top,bot])h+=`<div class="kr">`+row.map(n=>`<button class="k ${c}" data-n="${n}" data-m="${m}" aria-label="${['','Single','Double','Treble'][m]} ${n}">${n}</button>`).join('')+`</div>`}
-  $('#kp').innerHTML=h})();
+    for(const row of [top,bot])h+=`<div class="kr kstd">`+row.map(n=>`<button class="k ${c}" data-n="${n}" data-m="${m}" aria-label="${['','Single','Double','Treble'][m]} ${n}">${n}</button>`).join('')+`</div>`}
+  // cricket only needs 20 to 15 (25 and the bull are on the top row), so it gets one bigger row per band
+  for(const[m,c,b,lab,x]of bands){h+=`<div class="kband kcrk ${b}">${lab} <i>${x}</i></div><div class="kr kcrk">`+[20,19,18,17,16,15].map(n=>`<button class="k ${c}" data-n="${n}" data-m="${m}" aria-label="${['','Single','Double','Treble'][m]} ${n}">${n}</button>`).join('')+`</div>`}
+  $('#kp').innerHTML=h.replace(/kband (b\d)">/g,'kband kstd $1">')})();
 $('#kp').addEventListener('click',e=>{const b=e.target.closest('.k');if(!b)return;b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),120);input(mkDart(+b.dataset.n,+b.dataset.m))});
 
 /* board tap */
@@ -1890,7 +1947,7 @@ function tvNextCall(){const el=$('#tvCall'),t=TVS.calls.shift();if(t==null){el.c
    Every few minutes (and when the app comes back to the front) it reads the small version.json published next to
    the app. If a newer version is live it shows a banner that reloads into it. It waits until you're off the game
    screen so it never covers the keypad; a game in progress is saved and can be resumed. */
-const APP_VERSION='2.20',APP_DATE='4 Dec 2026';
+const APP_VERSION='2.21',APP_DATE='8 Dec 2026';
 const verNum=v=>String(v||'').split('.').map(n=>parseInt(n)||0);
 const verNewer=(a,b)=>{const x=verNum(a),y=verNum(b);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 let updVer=null,updLast=0;
