@@ -282,6 +282,13 @@ test.describe('colour schemes', () => {
     await expect(p.locator('html')).toHaveAttribute('data-theme', 'chalk');
   });
 
+  test('Dartboard is a choice in Settings and applies', async ({ page: p }) => {
+    await openApp(p);
+    await p.evaluate(() => applyTheme('board'));
+    await expect(p.locator('html')).toHaveAttribute('data-theme', 'board');
+    await expect(p.locator('#themeSeg button[data-v="board"]')).toHaveClass(/on/);
+  });
+
   test('World Champs can be picked, is remembered and reaches the TV', async ({ page: p }) => {
     await openApp(p);
     await p.evaluate(() => applyTheme('champs'));
