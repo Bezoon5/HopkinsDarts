@@ -281,6 +281,18 @@ test.describe('colour schemes', () => {
     await p.evaluate(() => new BroadcastChannel('dartsapp-tv').postMessage({ k: 'snap', id: 'x' + Math.random(), t: Date.now(), live: false, th: 'chalk' }));
     await expect(p.locator('html')).toHaveAttribute('data-theme', 'chalk');
   });
+
+  test('World Champs can be picked, is remembered and reaches the TV', async ({ page: p }) => {
+    await openApp(p);
+    await p.evaluate(() => applyTheme('champs'));
+    await expect(p.locator('html')).toHaveAttribute('data-theme', 'champs');
+    expect(await p.evaluate(() => JSON.parse(localStorage.getItem('dartsapp.theme')))).toBe('champs');
+    await p.reload();
+    await expect(p.locator('html')).toHaveAttribute('data-theme', 'champs');
+    await p.goto(page('tv.html'));
+    await p.evaluate(() => new BroadcastChannel('dartsapp-tv').postMessage({ k: 'snap', id: 'x' + Math.random(), t: Date.now(), live: false, th: 'champs' }));
+    await expect(p.locator('html')).toHaveAttribute('data-theme', 'champs');
+  });
 });
 
 test.describe("Bob's 27, Halve-It and Count-Up", () => {

@@ -35,7 +35,7 @@ What it does
 	•	Twenty-four colour schemes, in groups: switch under Colours in Settings (the gear). Claret and Blue is the default.
 	•	Classic: Claret and Blue, Royal Blue, Red and Gold, Red and Navy, Irish, Union Jack
 	•	Flair: Lime, Neon, Snakeskin (snake scales and rainbow doubles), Bling (gold shimmer and a crown), Dutch Orange, Ice Blue (frosted cards), Pink Palace, Tartan
-	•	Venues: Oche Classic (mahogany, brass and cream), Stage Lights (spotlights on deep red and black), Snooker Hall (baize green, walnut and gold), Chalk (chalk on a blackboard)
+	•	Venues: Oche Classic (mahogany, brass and cream), Stage Lights (spotlights on deep red and black), Snooker Hall (baize green, walnut and gold), Chalk (chalk on a blackboard), World Champs (championship green, bright yellow, black and white)
 	•	Retro and fun: Arcade, Teletext, Vaporwave, Christmas (with falling snow), Coral Coast (coral, violet, lagoon and tangerine with a sunset sky), Retro 80s
 
 Works offline: once opened with internet, the app keeps a copy and plays without Wi-Fi.
