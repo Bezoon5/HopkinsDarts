@@ -289,6 +289,15 @@ test.describe('colour schemes', () => {
     await expect(p.locator('#themeSeg button[data-v="board"]')).toHaveClass(/on/);
   });
 
+  test('Bullseye replaces Vaporwave, and a saved Vaporwave choice moves to Bullseye', async ({ page: p }) => {
+    await p.addInitScript(() => { localStorage.setItem('dartsapp.theme', JSON.stringify('vapor')); localStorage.setItem('dartsapp.themeV2', '1'); });
+    await openApp(p);
+    await expect(p.locator('html')).toHaveAttribute('data-theme', 'bull');
+    await expect(p.locator('#themeSeg button[data-v="vapor"]')).toHaveCount(0);
+    await p.evaluate(() => applyTheme('bull'));
+    await expect(p.locator('#themeSeg button[data-v="bull"]')).toHaveClass(/on/);
+  });
+
   test('World Champs can be picked, is remembered and reaches the TV', async ({ page: p }) => {
     await openApp(p);
     await p.evaluate(() => applyTheme('champs'));
