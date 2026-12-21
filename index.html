@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bebas+Neue&family=Cabin+Sketch:wght@700&family=Kanit:wght@600;700&family=Luckiest+Guy&family=Pixelify+Sans:wght@500&family=Reddit+Sans:wght@700;800&family=VT323&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet">
-<script>try{var t=JSON.parse(localStorage.getItem("dartsapp.theme"));t=({"green":"lime","49ers":"redgold","gunners":"rednavy","pally":"stage","vapor":"bull"})[t]||t;if(!localStorage.getItem("dartsapp.themeV2")){if(t==null||t==="blues"){t="villa";localStorage.setItem("dartsapp.theme",JSON.stringify(t))}localStorage.setItem("dartsapp.themeV2","1")}if(t==null)t="villa";if(["villa","chalk","neon","irish","redgold","ukflag","rednavy","coral","lime","snake","bling","dutch","ice","pink","tartan","retro","oche","stage","baize","arcade","ceefax","bull","xmas","champs","arena","board"].indexOf(t)>=0)document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="villa"}</script>
+<script>try{var t=JSON.parse(localStorage.getItem("dartsapp.theme"));t=({"green":"lime","49ers":"redgold","gunners":"rednavy","pally":"stage","vapor":"bull"})[t]||t;if(!localStorage.getItem("dartsapp.themeV2")){if(t==null||t==="blues"){t="villa";localStorage.setItem("dartsapp.theme",JSON.stringify(t))}localStorage.setItem("dartsapp.themeV2","1")}if(t==null)t="villa";if(["villa","chalk","neon","irish","redgold","ukflag","rednavy","coral","lime","snake","bling","dutch","ice","pink","tartan","retro","oche","stage","baize","arcade","ceefax","bull","xmas","champs","arena","board","ios"].indexOf(t)>=0)document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="villa"}</script>
 <style>
 :root{--red:#003798;--red2:#002A75;--red3:#001E55;--gold:#FFFFFF;--goldl:#A8C1FF;--goldd:#7F9BD6;--black:#00163D;--char:#08214F;--char2:#0E2C63;--cream:#FFFFFF;--cream2:#E6EDFA;--ink:#00163D;--mute:#5F79A8;--rule:#C9D6EE;--sub1:#A9BBDD;--sub2:#93A7CC;--sub3:#BFCDE8;--olin:#0000FF;--dbl:#C2D3FF;--treb:#8FB0FF;--gold-rgb:255,255,255;--black-rgb:0,22,61;--goldl-rgb:168,193,255}
 html[data-theme="villa"]{--red:#670E36;--red2:#510B2B;--red3:#3B0820;--gold:#95BFE5;--goldl:#FEE505;--goldd:#6F98C0;--black:#24061A;--char:#330A24;--char2:#430E2F;--cream:#FFFFFF;--cream2:#F3E9EE;--ink:#24061A;--mute:#8A5F76;--rule:#E3CFD9;--sub1:#CDB0BF;--sub2:#B894A7;--sub3:#DCC4D0;--olin:#FEE505;--dbl:#95BFE5;--treb:#FEE505;--gold-rgb:149,191,229;--black-rgb:36,6,26;--goldl-rgb:254,229,5}
@@ -889,6 +889,249 @@ html[data-theme="ukflag"] #home{background:linear-gradient(90deg,transparent cal
 .tvurlfull{display:block;font-size:12px;opacity:.7;word-break:break-all;margin-top:2px}
 .tvvrow small{display:block;margin-top:6px}.seg2.tvvseg button{font-family:inherit;font-size:15px;font-weight:700;text-transform:uppercase;padding:9px 2px;text-shadow:none}
 .tvvcv{position:fixed;left:-9999px;top:0;width:2px;height:2px;pointer-events:none}
+/* === LIQUID GLASS (id ios, 3.1) ===
+   Built to Apple's layout: glass is only for what floats (toolbar buttons, tab bar, main button, sheets, cards that pop up);
+   lists, scores and keys are plain, solid surfaces so they stay easy to read. Lettering is the device's own system font.
+   Doubles are green and trebles red, like the wires on the board. Each player has a colour (--pc) that lights the screen on their turn.
+   Tokens: --bg page, --card surface, --lb and --lb2 lettering, --fill controls, --sep hairlines, --tint links and switches */
+html[data-theme="ios"]{--fd:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,"Inter",Roboto,sans-serif;--ft:-apple-system,system-ui,"Inter",Roboto,sans-serif;
+--red:#0071E3;--red2:#2C2C2E;--red3:#2C2C2E;--gold:#5EB0FF;--goldl:#5EB0FF;--goldd:#8E8E93;--black:#1C1C1E;--char:#2C2C2E;--char2:#3A3A3C;--cream:#FFFFFF;--cream2:#F2F2F7;--mute:var(--lb2);--rule:var(--sep);--sub1:var(--lb2);--sub2:var(--lb2);--sub3:var(--lb2);--olin:transparent;--dbl:#248A3D;--treb:#D70015;--gold-rgb:94,176,255;--black-rgb:28,28,30;--goldl-rgb:94,176,255;
+--p1:#0071E3;--p2:#8944AB;--p3:#C93400;--p4:#00788F;--pc:var(--p1);--tr:#D70015;--db:#248A3D;--spring:cubic-bezier(.3,1.35,.5,1)}
+/* light or dark, as the device is set */
+html[data-theme="ios"]{color-scheme:light;--bg:#F2F2F7;--card:#FFF;--card2:#F2F2F7;--lb:#000;--ink:#000;--lb2:#636369;--fill:rgba(120,120,128,.16);--thumb:#FFF;--sep:rgba(60,60,67,.2);--tint:#005BB5;--glass:rgba(255,255,255,.6);--sheet:rgba(250,250,252,.88);--rim:inset 0 1px .5px #fff,inset 0 -1px .5px rgba(255,255,255,.7),inset 0 0 0 .5px rgba(0,0,0,.09);--lift:0 8px 28px rgba(0,0,0,.16);--trf:#B3000F;--dbf:#1B7431;--trk:rgba(255,59,48,.2);--dbk:rgba(52,199,89,.24);--key:#FFF;--wash:30%}
+@media (prefers-color-scheme:dark){html[data-theme="ios"]{color-scheme:dark;--bg:#000;--card:#1C1C1E;--card2:#2C2C2E;--lb:#FFF;--ink:#FFF;--lb2:#A6A6AD;--fill:rgba(120,120,128,.32);--thumb:#636366;--sep:rgba(120,120,128,.36);--tint:#5EB0FF;--glass:rgba(44,44,48,.62);--sheet:rgba(34,34,38,.86);--rim:inset 0 1px .5px rgba(255,255,255,.34),inset 0 -1px .5px rgba(255,255,255,.12),inset 0 0 0 .5px rgba(255,255,255,.16);--lift:0 8px 28px rgba(0,0,0,.42);--trf:#FF8A84;--dbf:#5FE07E;--trk:rgba(255,69,58,.3);--dbk:rgba(48,209,88,.24);--key:#3A3A3C;--wash:42%}}
+html[data-theme="ios"] *{text-transform:none!important}
+html[data-theme="ios"] .ol,html[data-theme="ios"] .olg,html[data-theme="ios"] .ols{color:var(--lb);text-shadow:none;font-weight:700;letter-spacing:-.02em}
+html[data-theme="ios"] .fd{font-weight:700}
+/* darts in the row at the top */
+html[data-theme="ios"] .strip{background:var(--card);border:none}
+html[data-theme="ios"] .dslot,html[data-theme="ios"] .fix .fx-d .dslot,html[data-theme="ios"] #play>.strip .dslot{border:none;border-radius:18px;font-weight:700;letter-spacing:-.02em;background:var(--fill);color:var(--lb2)}
+html[data-theme="ios"] .dslot svg{opacity:.7}html[data-theme="ios"] .dslot svg.bullo circle{stroke:var(--lb2)!important}
+html[data-theme="ios"] .dslot.m1,html[data-theme="ios"] #play>.strip .dslot.m1,html[data-theme="ios"] .fix .fx-d .dslot.m1{background:var(--key);color:var(--lb);box-shadow:inset 0 0 0 1px var(--sep)}
+html[data-theme="ios"] .dslot.m2,html[data-theme="ios"] #play>.strip .dslot.m2,html[data-theme="ios"] .fix .fx-d .dslot.m2{background:var(--db);color:#fff}
+html[data-theme="ios"] .dslot.m3,html[data-theme="ios"] #play>.strip .dslot.m3,html[data-theme="ios"] .fix .fx-d .dslot.m3{background:var(--tr);color:#fff;text-shadow:none}
+html[data-theme="ios"] .dslot.m0,html[data-theme="ios"] #play>.strip .dslot.m0,html[data-theme="ios"] .fix .fx-d .dslot.m0{background:var(--fill);color:var(--lb)}
+html[data-theme="ios"] .dslot.aim,html[data-theme="ios"] #play>.strip .dslot.aim,html[data-theme="ios"] .fix .dslot.add{background:transparent;color:var(--tint);border:3px dashed var(--tint)}
+html[data-theme="ios"] .dslot .tag{background:var(--lb);color:var(--card);border-radius:20px;padding:2px 7px;font-weight:700;letter-spacing:0}
+html[data-theme="ios"] .stripcap{color:var(--lb2);letter-spacing:0;font-weight:600}html[data-theme="ios"] .stripcap b{color:var(--lb);font-weight:700}
+html[data-theme="ios"] .pwho b{color:var(--lb)}html[data-theme="ios"] .pwho b i,html[data-theme="ios"] .pwho small{color:var(--tint);letter-spacing:0}html[data-theme="ios"] .pwho b i{display:block}
+html[data-theme="ios"] .nextup{background:var(--pc);color:#fff;border:none;border-radius:16px;letter-spacing:0;font-weight:600}html[data-theme="ios"] .nextup b,html[data-theme="ios"] .nextup em{font-weight:700}
+html[data-theme="ios"] .nextup .nxa{border-left-color:#fff}
+html[data-theme="ios"] #play>.strip .nextup em,html[data-theme="ios"] .nextup em{background:rgba(255,255,255,.24);color:#fff;border-radius:10px}
+/* players: a card each, in their own colour when it is their throw */
+html[data-theme="ios"] .pn:nth-child(4n+2),html[data-theme="ios"] .kcard:nth-child(4n+2){--pc:var(--p2)}html[data-theme="ios"] .pn:nth-child(4n+3),html[data-theme="ios"] .kcard:nth-child(4n+3){--pc:var(--p3)}html[data-theme="ios"] .pn:nth-child(4n+4),html[data-theme="ios"] .kcard:nth-child(4n+4){--pc:var(--p4)}
+html[data-theme="ios"] .board{background:transparent}
+html[data-theme="ios"] .pn{background:var(--card);color:var(--lb);border:4px solid transparent!important;background-clip:padding-box;border-radius:28px;overflow:hidden}
+html[data-theme="ios"] .pn .prem{font-weight:700;letter-spacing:-.045em}
+html[data-theme="ios"] .pn:not(.on) .prem{opacity:1;color:var(--lb2)}html[data-theme="ios"] .pn:not(.on) .pinfo{color:var(--lb2)}
+html[data-theme="ios"] .pn.on{background:var(--pc);background-clip:padding-box;color:#fff}html[data-theme="ios"] .pn.on .prem{color:#fff}
+html[data-theme="ios"] .pn.on::before{display:none}
+html[data-theme="ios"] .pname{font-weight:600;letter-spacing:-.015em}
+html[data-theme="ios"] .plast .box{border:none;border-radius:10px;background:var(--fill);color:inherit;font-weight:700}html[data-theme="ios"] .pn.on .plast .box{background:rgba(0,0,0,.24);color:#fff}html[data-theme="ios"] .plast s{opacity:1}
+html[data-theme="ios"] .pppr,html[data-theme="ios"] .pn:not(.on) .pppr{background:transparent;color:inherit;border-top:1px solid var(--sep);letter-spacing:0;font-weight:600;margin:0 14px;padding-top:5px;padding-bottom:6px}
+html[data-theme="ios"] .pn:not(.on) .pppr{color:var(--lb2)}html[data-theme="ios"] .pn.on .pppr{border-top-color:rgba(255,255,255,.34);color:#fff}
+html[data-theme="ios"] .pstart{background:currentColor;box-shadow:none}
+/* killer and the party games */
+html[data-theme="ios"] .kboard{background:transparent}
+html[data-theme="ios"] .kcard{background:var(--card);color:var(--lb);border:none;border-radius:24px}
+html[data-theme="ios"] .kcard.on{background:var(--pc);color:#fff}html[data-theme="ios"] .kcard.win{background:var(--db);color:#fff}
+html[data-theme="ios"] .knum{background:var(--fill);border:none;color:var(--lb);font-weight:700}html[data-theme="ios"] .kcard.on .knum,html[data-theme="ios"] .kcard.win .knum{background:rgba(255,255,255,.24);color:#fff}
+html[data-theme="ios"] .kname{font-weight:600}html[data-theme="ios"] .klives .h{color:#FF453A}html[data-theme="ios"] .klives .h svg{filter:none}html[data-theme="ios"] .kcard.on .klives .h:not(.x){color:#fff}html[data-theme="ios"] .klives .h.x{color:currentColor;opacity:.35}
+html[data-theme="ios"] .kpts i{border-color:currentColor;background:currentColor}html[data-theme="ios"] .kpts i.p{background:transparent;opacity:.6}html[data-theme="ios"] .kpts i.p::before,html[data-theme="ios"] .kpts i.p::after{background:currentColor;box-shadow:none}
+html[data-theme="ios"] .kbadge,html[data-theme="ios"] .kcard.on .kbadge{background:var(--tr);color:#fff;border-radius:20px;letter-spacing:0;font-weight:700}
+html[data-theme="ios"] .kcard.on .kbadge{background:#fff;color:var(--pc)}html[data-theme="ios"] .kout{color:var(--trf);letter-spacing:0}
+html[data-theme="ios"] .kassign,html[data-theme="ios"] .bullmsg{color:var(--lb)}html[data-theme="ios"] .kassign b,html[data-theme="ios"] .bullmsg b{color:var(--tint)}html[data-theme="ios"] .kassign span{color:var(--trf)}
+html[data-theme="ios"] .aprog{background:var(--fill);border:none}html[data-theme="ios"] .aprog i{background:var(--tint)}html[data-theme="ios"] .kcard.on .aprog{background:rgba(255,255,255,.28)}html[data-theme="ios"] .kcard.on .aprog i{background:#fff}
+/* cricket */
+html[data-theme="ios"] .crboard{background:var(--card)}html[data-theme="ios"] .crt{color:var(--lb)}
+html[data-theme="ios"] .crt th{background:transparent;color:var(--lb2);font-weight:600}html[data-theme="ios"] .crt td{background:var(--fill);border-radius:12px;font-weight:600}
+html[data-theme="ios"] .crt th.on{background:var(--p1);color:#fff;border-radius:12px}html[data-theme="ios"] .crt td.on{background:rgba(0,113,227,.24)}
+html[data-theme="ios"] .crt th.win{background:var(--db);color:#fff}
+html[data-theme="ios"] .crt td.crn,html[data-theme="ios"] .crt tr.crpts td:first-child{background:transparent;color:var(--lb);font-weight:700}
+html[data-theme="ios"] .crt .cm.c{color:var(--dbf)}
+/* knockout and league */
+html[data-theme="ios"] #ko{background:var(--bg);color:var(--lb)}
+html[data-theme="ios"] .kosub,html[data-theme="ios"] .kcolw h4,html[data-theme="ios"] .lgfix h4{color:var(--lb2);letter-spacing:0;font-weight:600;font-size:13px}
+html[data-theme="ios"] .konext{background:var(--card);color:var(--lb);border:none;box-shadow:none;border-radius:28px}html[data-theme="ios"] .konext small{color:var(--lb2);letter-spacing:0}
+html[data-theme="ios"] .konext .vs{font-weight:700}html[data-theme="ios"] .konext .vs i{background:var(--fill);color:var(--lb2)}html[data-theme="ios"] .konext.champ .trophy{color:#FF9F0A}html[data-theme="ios"] .konext.champ .cname{font-weight:700}
+html[data-theme="ios"] .kbox{background:var(--card);color:var(--lb);border:none;border-radius:16px}html[data-theme="ios"] .kbox.cur{box-shadow:0 0 0 2.5px var(--tint)}
+html[data-theme="ios"] .kpl{font-weight:600}html[data-theme="ios"] .kpl+.kpl{border-top-color:var(--sep)}html[data-theme="ios"] .kpl b{color:var(--lb);font-weight:700}html[data-theme="ios"] .kpl.w{background:var(--dbk)}html[data-theme="ios"] .kpl.w b{color:var(--lb)}html[data-theme="ios"] .kpl.l{opacity:.6}html[data-theme="ios"] .kpl.tbd span,html[data-theme="ios"] .kpl.bye span,html[data-theme="ios"] .kbox.chb.tbd span{opacity:.75}
+html[data-theme="ios"] .kpair::after,html[data-theme="ios"] .kslot::before,html[data-theme="ios"] .kslot::after{border-color:var(--goldd);opacity:.5}
+html[data-theme="ios"] .kbox.chb svg{color:#FF9F0A}html[data-theme="ios"] .kbox.chb span{font-weight:700}
+html[data-theme="ios"] .lgtw{background:var(--card);border:none;border-radius:24px}html[data-theme="ios"] .lgt{color:var(--lb)}html[data-theme="ios"] .lgt th{color:var(--lb2);border-bottom:1px solid var(--sep);letter-spacing:0;font-weight:600}html[data-theme="ios"] .lgt td{border-bottom-color:var(--sep)}
+html[data-theme="ios"] .lgt .pos{color:var(--lb2)}html[data-theme="ios"] .lgt .pts{color:var(--lb);font-weight:700}html[data-theme="ios"] .lgt tr.lead td,html[data-theme="ios"] .lgt tr.champ td{background:var(--dbk)}
+html[data-theme="ios"] .lgf{background:var(--card);border:none;border-radius:16px;color:var(--lb);font-weight:600}html[data-theme="ios"] .lgf b{color:var(--lb);font-weight:700}
+html[data-theme="ios"],html[data-theme="ios"] body{background:var(--bg);color:var(--lb);font-weight:400;-webkit-font-smoothing:antialiased}
+html[data-theme="ios"] button{text-transform:none;letter-spacing:-.01em;font-weight:600}
+html[data-theme="ios"] button:focus-visible,html[data-theme="ios"] input:focus-visible,html[data-theme="ios"] select:focus-visible{outline:3px solid var(--tint);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){html[data-theme="ios"] button{transition:transform .28s var(--spring),background-color .2s}html[data-theme="ios"] button:active{transform:scale(.96)}}
+/* --- the glass itself: blurred and brightened backdrop, a lit rim, a soft lift --- */
+html[data-theme="ios"] .headbtn,html[data-theme="ios"] .cambtn,html[data-theme="ios"] .mpill,html[data-theme="ios"] .wizback,html[data-theme="ios"] .bot .undo,html[data-theme="ios"] .chip{background:var(--glass);border:none;box-shadow:var(--rim),var(--lift);color:var(--lb)}
+html[data-theme="ios"] #nav,html[data-theme="ios"] .toast,html[data-theme="ios"] .banner,html[data-theme="ios"] .heard,html[data-theme="ios"] .vcard,html[data-theme="ios"] .ccall,html[data-theme="ios"] .cammoved,html[data-theme="ios"] .mbox,html[data-theme="ios"] .updbar{background:var(--sheet);-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);border:none;box-shadow:var(--rim),var(--lift);color:var(--lb)}
+html[data-theme="ios"] .headbtn,html[data-theme="ios"] .wizback{-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}
+html[data-theme="ios"] #nav{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%)}
+/* front page: the board fills the screen, clear glass over it */
+html[data-theme="ios"] #splash{background:#000}html[data-theme="ios"] #splash .fp-art{position:absolute;inset:0;height:auto}
+html[data-theme="ios"] .fp-img{background-size:auto 74%;background-position:center top;-webkit-mask:linear-gradient(#000 58%,transparent 74%);mask:linear-gradient(#000 58%,transparent 74%)}
+html[data-theme="ios"] .fp-panel,html[data-theme="ios"] #splash .fp-panel{background:linear-gradient(transparent,rgba(0,0,0,.6) 60%);border:none;position:absolute;left:0;right:0;bottom:0;padding:120px 24px calc(28px + env(safe-area-inset-bottom));gap:18px}
+html[data-theme="ios"] .fp-title b.ol{color:#fff;font-size:clamp(44px,min(13vw,9vh),84px);letter-spacing:-.045em;font-weight:800}
+html[data-theme="ios"] .fp-body{align-items:center}
+html[data-theme="ios"] .fp-play.ol{color:#fff;width:min(100%,380px);background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(8px) saturate(170%) brightness(1.1);backdrop-filter:blur(8px) saturate(170%) brightness(1.1);border:none;border-radius:99px;font-size:22px;font-weight:600;letter-spacing:-.01em;padding:18px 10px;box-shadow:inset 0 1.5px 1px rgba(255,255,255,.75),inset 0 -1.5px 1px rgba(255,255,255,.35),inset 0 0 0 .5px rgba(255,255,255,.4),0 10px 34px rgba(0,0,0,.4)}
+html[data-theme="ios"] .fp-play:active{box-shadow:inset 0 1.5px 1px #fff,inset 0 0 24px rgba(255,255,255,.4)}
+@media (orientation:landscape){html[data-theme="ios"] .fp-img{left:auto;width:min(116vh,82vw);background-size:cover;background-position:center 34%;-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
+html[data-theme="ios"] #splash .fp-panel{right:auto;top:0;width:44%;background:none;justify-content:center;padding:24px 24px 24px max(48px,calc(env(safe-area-inset-left) + 32px))}html[data-theme="ios"] .fp-title{text-align:left}html[data-theme="ios"] .fp-body{align-items:flex-start}html[data-theme="ios"] .fp-title b.ol{font-size:clamp(40px,min(6vw,13vh),96px)}html[data-theme="ios"] .fp-play.ol{width:min(100%,300px)}}
+/* home: toolbar buttons and a floating tab bar */
+html[data-theme="ios"] #home{background:var(--bg)}
+html[data-theme="ios"] .hhead{background:none;border:none;padding:calc(env(safe-area-inset-top) + 14px) 16px 14px}
+html[data-theme="ios"] .hhead::before{content:"";position:absolute;inset:0 0 -18px;background:linear-gradient(var(--bg) 55%,transparent);pointer-events:none;z-index:-1}
+html[data-theme="ios"] .headbtn{width:44px;height:44px}html[data-theme="ios"] .headbtn svg{stroke:var(--lb)!important;width:22px;height:22px}html[data-theme="ios"] .headbtn.hleft{left:calc(env(safe-area-inset-left) + 16px)}html[data-theme="ios"] .headbtn.hright{right:calc(env(safe-area-inset-right) + 16px)}
+html[data-theme="ios"] .headbtn .tvdot{border-color:var(--bg)}
+html[data-theme="ios"] .brand{font-size:17px;margin:0;height:36px}html[data-theme="ios"] .brand svg{display:none}html[data-theme="ios"] .brand span.ol{font-family:var(--ft);font-size:17px;font-weight:600;letter-spacing:-.02em}
+html[data-theme="ios"] #nav{padding:4px;gap:0;border-radius:99px}
+html[data-theme="ios"] #nav button{border-radius:99px;color:var(--lb);font-size:15px;padding:0 18px;height:40px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:none;position:relative;z-index:1;flex:1 1 auto!important}
+html[data-theme="ios"] #nav button.on{background:var(--fill);color:var(--tint)}
+html[data-theme="ios"] #nav button:not(.navgear)::before{content:"";width:21px;height:21px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+html[data-theme="ios"] #nav button[data-v="play"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23000' stroke='none'/%3E%3C/svg%3E")}
+html[data-theme="ios"] #nav button[data-v="practice"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21L14 10M14 10l1-4 4-4 .8 2.2L22 5l-4 4zM3 21l3-.6'/%3E%3C/svg%3E")}
+html[data-theme="ios"] #nav button[data-v="stats"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='12' width='4.6' height='9' rx='1.4'/%3E%3Crect x='9.7' y='7' width='4.6' height='14' rx='1.4'/%3E%3Crect x='16.4' y='3' width='4.6' height='18' rx='1.4'/%3E%3C/svg%3E")}
+html[data-theme="ios"] #nav button[data-v="chart"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 5.5h11M10 12h11M10 18.5h11M3 5.5l1.3 1.3L6.8 4M3 12l1.3 1.3 2.5-2.8M3 18.5l1.3 1.3 2.5-2.8'/%3E%3C/svg%3E")}
+html[data-theme="ios"] #nav button.navgear{padding:0 18px!important}html[data-theme="ios"] .navgear svg{width:21px;height:21px;flex:none}html[data-theme="ios"] .navgear::after{content:"Settings"}
+@supports (anchor-name:--t){@media (prefers-reduced-motion:no-preference){html[data-theme="ios"] #nav button.on{background:none;anchor-name:--iostab}
+html[data-theme="ios"] #nav::before{content:"";position:absolute;position-anchor:--iostab;left:anchor(left);right:anchor(right);top:anchor(top);bottom:anchor(bottom);border-radius:99px;background:var(--fill);transition:left .42s var(--spring),right .42s var(--spring)}}}
+@media (min-width:700px){html[data-theme="ios"] #nav{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 12px);width:max-content;max-width:none}html[data-theme="ios"] .hhead{height:calc(env(safe-area-inset-top) + 72px)}html[data-theme="ios"] .brand{visibility:hidden}html[data-theme="ios"] .hbody{max-width:700px}}
+@media (max-width:699px){html[data-theme="ios"] #nav{position:fixed;left:16px;right:16px;bottom:max(14px,calc(env(safe-area-inset-bottom) - 6px));max-width:none;height:62px;z-index:6}
+html[data-theme="ios"] #nav button,html[data-theme="ios"] #nav button.navgear{flex-direction:column;height:54px;padding:0!important;gap:3px;font-size:10.5px;flex:1 1 0!important;letter-spacing:0}
+html[data-theme="ios"] #nav button::before,html[data-theme="ios"] .navgear svg{width:24px!important;height:24px!important}
+html[data-theme="ios"] .hbody{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+html[data-theme="ios"] #wizNext,html[data-theme="ios"] #startGame{bottom:calc(max(14px,env(safe-area-inset-bottom) - 6px) + 72px)}
+html[data-theme="ios"] .updbar{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 76px)}}
+/* large title over each step */
+html[data-theme="ios"] .wiz{grid-template-columns:auto 1fr auto;gap:12px;margin:4px 0 16px}html[data-theme="ios"] #vPlay[data-step="1"] .wizback{display:none}html[data-theme="ios"] .wizback{width:44px;height:44px;border-radius:50%}
+html[data-theme="ios"] .wizt{text-align:left;grid-column:2}html[data-theme="ios"] #vPlay[data-step="1"] .wizt{grid-column:1/3;padding-left:4px}
+html[data-theme="ios"] .wizt small{color:var(--lb2);letter-spacing:0;font-weight:600;font-size:14px}html[data-theme="ios"] .wizt b{color:var(--lb);font-family:var(--ft);font-weight:700;font-size:clamp(28px,8vw,34px);letter-spacing:-.03em;text-shadow:none}
+html[data-theme="ios"] .wizdots i{border:none;background:var(--fill);width:8px;height:8px}html[data-theme="ios"] #vPlay[data-step="1"] .wizdots i:nth-child(1),html[data-theme="ios"] #vPlay[data-step="2"] .wizdots i:nth-child(-n+2),html[data-theme="ios"] #vPlay[data-step="3"] .wizdots i{background:var(--tint)}
+/* grouped lists */
+html[data-theme="ios"] .gcard,html[data-theme="ios"] .nudge,html[data-theme="ios"] .vis{background:var(--card);border:none;box-shadow:none;border-radius:26px;color:var(--lb)}html[data-theme="ios"] .gcard{padding:18px 20px}
+html[data-theme="ios"] .glabel{color:var(--lb);letter-spacing:-.02em;font-size:20px;font-weight:700;margin:20px 0 8px}html[data-theme="ios"] .glabel:first-child{margin-top:0}
+html[data-theme="ios"] .flabel{color:var(--lb);font-size:16px;font-weight:600;letter-spacing:-.01em}
+html[data-theme="ios"] .chint,html[data-theme="ios"] .rules,html[data-theme="ios"] .fmtnote,html[data-theme="ios"] .wherenote,html[data-theme="ios"] .lrow small{color:var(--lb2);font-weight:400;font-size:14px;line-height:1.4;opacity:1}
+html[data-theme="ios"] .foot,html[data-theme="ios"] .note,html[data-theme="ios"] .bknote,html[data-theme="ios"] .empty,html[data-theme="ios"] .appver,html[data-theme="ios"] .staka{color:var(--lb2);opacity:1;font-weight:400}
+html[data-theme="ios"] .h2hnote{color:var(--lb);font-weight:600}html[data-theme="ios"] .linkbtn,html[data-theme="ios"] .lgskip{color:var(--tint);text-decoration:none;font-size:16px}
+html[data-theme="ios"] .lrow{font-size:17px;font-weight:500;margin-top:0;padding:12px 0;min-height:52px;border-top:1px solid var(--sep)}html[data-theme="ios"] .glabel+.lrow,html[data-theme="ios"] .rules+.lrow{border-top:none}html[data-theme="ios"] .seg2+.lrow,html[data-theme="ios"] .vrow+.lrow{margin-top:14px}
+html[data-theme="ios"] .hidden+.lrow{margin-top:14px}html[data-theme="ios"] .wrow{border-top:none}
+html[data-theme="ios"] .tog{width:64px;height:28px;flex-basis:64px;border:none;background:var(--fill)}html[data-theme="ios"] .tog::after{width:39px;height:24px;border-radius:20px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:left .3s var(--spring)}html[data-theme="ios"] .tog.on{background:#34C759}html[data-theme="ios"] .tog.on::after{left:23px;background:#fff}
+html[data-theme="ios"] .stepper{gap:0;background:var(--fill);border-radius:99px;padding:0 2px}html[data-theme="ios"] .stepper button{background:none;color:var(--lb);width:44px;height:40px;font-weight:500}html[data-theme="ios"] .stepper b{font-weight:700;font-size:20px;min-width:34px}
+/* segmented controls */
+html[data-theme="ios"] .seg2:not(.tgrp):not(.modeseg),html[data-theme="ios"] .subpill,html[data-theme="ios"] .mpill{background:var(--fill);border:none;border-radius:99px;padding:3px;gap:0;box-shadow:none}
+html[data-theme="ios"] .seg2:not(.tgrp):not(.modeseg) button,html[data-theme="ios"] .subpill button,html[data-theme="ios"] #startSeg button[data-v="x01"]{border:none;border-radius:99px;font-family:var(--ft);font-size:16px;font-weight:600;color:var(--lb);background:none;padding:9px 8px;min-height:38px;text-shadow:none;letter-spacing:-.01em}
+html[data-theme="ios"] .seg2:not(.tgrp):not(.modeseg) button.on,html[data-theme="ios"] .subpill button.on,html[data-theme="ios"] .mpill button.on{background:var(--thumb);color:var(--lb);box-shadow:0 2px 8px rgba(0,0,0,.14)}
+html[data-theme="ios"] #stMode{border-radius:24px}
+/* the games: a coloured icon each, as on the Home Screen */
+html[data-theme="ios"] .gcard.ws1{background:none;padding:0}
+html[data-theme="ios"] #vPlay #modeSeg{gap:10px}
+html[data-theme="ios"] #vPlay #modeSeg button{--ic1:#5AC8FA;--ic2:#0071E3;background:var(--card);border:none;box-shadow:none;border-radius:26px;font-family:var(--ft);font-size:16px;font-weight:600;color:var(--lb);text-shadow:none;letter-spacing:-.015em;padding:18px 6px 12px;gap:10px}
+html[data-theme="ios"] #vPlay #modeSeg button:active{box-shadow:none;transform:scale(.96)}
+html[data-theme="ios"] #vPlay #modeSeg .gi{width:56px;height:56px;border-radius:15px;color:#fff;background:linear-gradient(160deg,var(--ic1),var(--ic2));box-shadow:inset 0 1px .5px rgba(255,255,255,.55),inset 0 -1px .5px rgba(255,255,255,.2)}
+html[data-theme="ios"] #vPlay #modeSeg button.on{background:var(--card);box-shadow:inset 0 0 0 3px var(--tint);color:var(--lb)}
+html[data-theme="ios"] #modeSeg button[data-v="killer"]{--ic1:#FF6482!important;--ic2:#D70015!important}html[data-theme="ios"] #modeSeg button[data-v="cricket"]{--ic1:#5FD97B!important;--ic2:#1E7E34!important}html[data-theme="ios"] #modeSeg button[data-v="atc"]{--ic1:#FFB340!important;--ic2:#D65A00!important}html[data-theme="ios"] #modeSeg button[data-v="shanghai"]{--ic1:#DA8FFF!important;--ic2:#8944AB!important}html[data-theme="ios"] #modeSeg button[data-v="bobs"]{--ic1:#66D4CF!important;--ic2:#0C817B!important}html[data-theme="ios"] #modeSeg button[data-v="halveit"]{--ic1:#8E8CF7!important;--ic2:#3634A3!important}html[data-theme="ios"] #modeSeg button[data-v="countup"]{--ic1:#70D7FF!important;--ic2:#00788F!important}html[data-theme="ios"] #modeSeg button[data-v="ko"]{--ic1:#FFD426!important;--ic2:#B25000!important}
+/* the main button on each screen is the one tinted piece of glass */
+html[data-theme="ios"] .cta,html[data-theme="ios"] .cta.dark{border:none;border-radius:99px;font-family:var(--ft);font-size:18px;font-weight:600;letter-spacing:-.015em;padding:16px 20px;color:#fff;background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,0) 60%),var(--red);box-shadow:inset 0 1px .5px rgba(255,255,255,.6),inset 0 -1px .5px rgba(255,255,255,.25),0 8px 24px rgba(0,80,180,.28)}
+html[data-theme="ios"] .cta:active{transform:scale(.97);box-shadow:inset 0 0 22px rgba(255,255,255,.4)}
+html[data-theme="ios"] .cta.dark,html[data-theme="ios"] .cta.ghost,html[data-theme="ios"] .nudge .cta.ghost,html[data-theme="ios"] .kobtns .cta.ghost,html[data-theme="ios"] .sbtn,html[data-theme="ios"] .srow .sbtn,html[data-theme="ios"] .mbox .mheat{background:var(--fill);color:var(--tint);border:none;box-shadow:none}
+html[data-theme="ios"] #resumeBtn,html[data-theme="ios"] #koResume{background:var(--card)}
+html[data-theme="ios"] .sbtn{border-radius:99px;font-size:15px;padding:10px 16px}
+/* fields and rows */
+html[data-theme="ios"] input:not([type=range]):not([type=checkbox]),html[data-theme="ios"] select,html[data-theme="ios"] .vrow select,html[data-theme="ios"] .plbox input{background-color:var(--fill);border:none;border-radius:16px;color:var(--lb);font-family:var(--ft);font-size:17px;font-weight:500;padding:13px 16px;min-height:46px}
+html[data-theme="ios"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='18'%3E%3Cpath d='M2 7l4-4 4 4M2 11l4 4 4-4' fill='none' stroke='%238E8E93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;padding-right:36px}
+html[data-theme="ios"] #stPlayer{background-color:var(--card)}
+html[data-theme="ios"] .prow button,html[data-theme="ios"] .prow .grip{background:var(--fill);color:var(--lb2);border-radius:16px}html[data-theme="ios"] .prow .grip i{background:var(--lb2)}html[data-theme="ios"] .prow .hsel{background-color:var(--fill);border:none;font-size:17px}html[data-theme="ios"] .prow.drag{border-radius:16px;background:var(--card)}
+html[data-theme="ios"] .addp{border:none;color:var(--tint);font-size:17px;text-align:left;padding:12px 4px;font-weight:600}
+html[data-theme="ios"] #pastP button{background:var(--fill);border:none;color:var(--lb2);border-radius:18px;padding:9px 15px}html[data-theme="ios"] #pastP button b{color:var(--lb);font-weight:600}html[data-theme="ios"] #pastP button.on{background:var(--red);color:#fff}html[data-theme="ios"] #pastP button.on b{color:#fff}
+html[data-theme="ios"] .tgrid button{background:var(--fill);border:none;border-radius:16px;font-size:15px;color:var(--lb);padding:14px 0}html[data-theme="ios"] .tgrid button.on{background:var(--red);color:#fff}
+html[data-theme="ios"] .plrow{color:var(--lb);border-bottom-color:var(--sep);padding:12px 2px}html[data-theme="ios"] .plrow b{font-weight:600;font-size:17px}html[data-theme="ios"] .plrow small{color:var(--lb2);font-weight:400}html[data-theme="ios"] .plrow i{color:var(--lb2);opacity:.6}html[data-theme="ios"] .histcard .plrow em{color:var(--tint)}
+html[data-theme="ios"] .chip2{background:var(--fill);color:var(--lb);border:none!important}html[data-theme="ios"] .chip2.arm{background:var(--red);color:#fff}
+html[data-theme="ios"] .qrurl{color:var(--lb)}
+/* the colour picker, with a tick on the one in use */
+html[data-theme="ios"] #themeSeg .tgrp{background:none;border:none;border-radius:0;gap:0 24px}
+html[data-theme="ios"] #themeSeg .flabel{color:var(--lb2);font-size:14px;letter-spacing:0;font-weight:600}
+html[data-theme="ios"] #themeSeg .tgrp button,html[data-theme="ios"] #themeSeg .tgrp button.on{font-family:var(--ft);font-size:17px;font-weight:500;border:none;border-bottom:1px solid var(--sep);background:none;color:var(--lb);text-align:left;text-shadow:none;padding:13px 2px;display:flex;justify-content:space-between;align-items:center;border-radius:0}
+html[data-theme="ios"] #themeSeg .tgrp button.on{font-weight:600;color:var(--tint)}html[data-theme="ios"] #themeSeg .tgrp button.on::after{content:"";width:14px;height:7px;border:solid currentColor;border-width:0 0 2.6px 2.6px;transform:rotate(-45deg) translate(2px,-3px);flex:none;margin:0 6px}
+/* stats and checkouts */
+html[data-theme="ios"] .sum,html[data-theme="ios"] .tbl{background:var(--card);border:none;border-radius:26px;color:var(--lb);padding:16px 14px}html[data-theme="ios"] .sum small,html[data-theme="ios"] .tbl .th{color:var(--lb2);letter-spacing:0;font-size:14px}html[data-theme="ios"] .sum b,html[data-theme="ios"] .tr .n{font-weight:700}
+html[data-theme="ios"] .tr>div{background:var(--fill)}html[data-theme="ios"] .tr>div:first-child{background:none;border-radius:0}html[data-theme="ios"] .tr>div:nth-child(2):not(:last-child){border-radius:12px 0 0 12px}html[data-theme="ios"] .tr>div:last-child{border-radius:0 12px 12px 0}html[data-theme="ios"] .tr .lab{font-weight:500;font-size:16px}html[data-theme="ios"] .tr .p{color:var(--lb2)}html[data-theme="ios"] .tr .hatch{background:var(--fill);opacity:.5}
+html[data-theme="ios"] .ar.u{color:var(--dbf)}html[data-theme="ios"] .ar.d{color:var(--trf)}
+html[data-theme="ios"] .vis .cap{color:var(--lb2);font-weight:600}html[data-theme="ios"] .vis .empty{color:var(--lb2)}
+html[data-theme="ios"] .chart{gap:8px}html[data-theme="ios"] .chart div{background:var(--card);border:none;border-radius:16px;padding:11px 14px}html[data-theme="ios"] .chart b{color:var(--lb);font-weight:700}html[data-theme="ios"] .chart span{color:var(--lb2);font-size:16px;font-weight:500}
+/* --- the game --- the page takes the colour of whoever is throwing, and fades from one to the next */
+@property --pc{syntax:'<color>';inherits:true;initial-value:#0071E3}
+@media (prefers-reduced-motion:no-preference){html[data-theme="ios"] #play{transition:--pc .5s}}
+html[data-theme="ios"] #play{background:radial-gradient(120% 90% at 20% 0%,color-mix(in srgb,var(--pc) var(--wash),var(--bg)),var(--bg) 78%)}
+html[data-theme="ios"] #play:has(.pn.on:nth-child(4n+2)),html[data-theme="ios"] #play:has(.kcard.on:nth-child(4n+2)){--pc:var(--p2)}html[data-theme="ios"] #play:has(.pn.on:nth-child(4n+3)),html[data-theme="ios"] #play:has(.kcard.on:nth-child(4n+3)){--pc:var(--p3)}html[data-theme="ios"] #play:has(.pn.on:nth-child(4n+4)),html[data-theme="ios"] #play:has(.kcard.on:nth-child(4n+4)){--pc:var(--p4)}
+@media (min-width:1100px){html[data-theme="ios"] #play{box-shadow:0 0 0 100vmax var(--bg)}}
+html[data-theme="ios"] .ptop{background:none;border:none;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px}
+html[data-theme="ios"] .cambtn{border-radius:50%;flex-basis:44px;height:44px}html[data-theme="ios"] .cambtn svg{stroke:var(--lb)!important}
+html[data-theme="ios"] .mpill{background:var(--glass);box-shadow:var(--rim),var(--lift);height:44px;padding:3px}html[data-theme="ios"] .mpill button{color:var(--lb2);border-radius:99px;padding:0 11px}
+html[data-theme="ios"] .cambtn.live,html[data-theme="ios"] .mic.on{background:#248A3D}html[data-theme="ios"] .cambtn.live svg,html[data-theme="ios"] .mic.on svg{stroke:#fff!important}
+html[data-theme="ios"] .ptitle.ol{font-family:var(--ft);font-weight:700;letter-spacing:-.03em}html[data-theme="ios"] .ptitle small{color:var(--lb2);letter-spacing:0;font-weight:500;font-size:14px}
+html[data-theme="ios"] #play>.strip,html[data-theme="ios"] #play>.fix{margin:0 12px 6px;border-radius:26px;background:var(--card);border:none}
+html[data-theme="ios"] #play>.strip .stripcap b{font-weight:700}html[data-theme="ios"] #play>.board{margin:0 8px}html[data-theme="ios"] #play>.crboard{border-radius:26px;margin:0 12px 6px;padding:8px}html[data-theme="ios"] #play>.kboard{gap:8px;padding:2px 4px;background:none}
+html[data-theme="ios"] .fixlast{background:var(--fill);border:none;color:var(--tint);border-radius:99px}
+html[data-theme="ios"] .cambar{background:var(--card);border:none;margin:0 12px 6px;border-radius:26px;padding:10px 14px}html[data-theme="ios"] .cthumb,html[data-theme="ios"] .ccall canvas{border:none;border-radius:16px}html[data-theme="ios"] .cstat{color:var(--lb2)}html[data-theme="ios"] .cstat b{color:var(--lb);letter-spacing:0;font-size:15px}html[data-theme="ios"] .cambar button{background:var(--fill);color:var(--tint);border:none;border-radius:99px;padding:10px 13px}
+/* keypad: plain keys with dark figures, green doubles, red trebles */
+html[data-theme="ios"] .inp{background:none;border:none!important;padding:0 6px}
+html[data-theme="ios"] .kr{gap:4px;padding:0 2px 4px}
+html[data-theme="ios"] .k{border:none;border-radius:12px;font-weight:600;letter-spacing:-.03em}
+html[data-theme="ios"] .k.s{background:var(--key);color:var(--lb);box-shadow:0 1px 0 rgba(0,0,0,.14)}html[data-theme="ios"] .k.x{background:var(--fill);color:var(--lb)}
+html[data-theme="ios"] .k.d{background:linear-gradient(var(--dbk),var(--dbk)),var(--card);color:var(--lb);box-shadow:0 1px 0 rgba(0,0,0,.14)}html[data-theme="ios"] .k.t{background:linear-gradient(var(--trk),var(--trk)),var(--card);color:var(--lb);text-shadow:none;box-shadow:0 1px 0 rgba(0,0,0,.14)}
+html[data-theme="ios"] .kr.top .k{border-radius:18px}
+html[data-theme="ios"] .kband,html[data-theme="ios"] .kband.b1{color:var(--lb2);letter-spacing:0;font-weight:600;font-size:13px}html[data-theme="ios"] .kband.b2{color:var(--dbf)}html[data-theme="ios"] .kband.b3{color:var(--trf)}
+html[data-theme="ios"] .k.kmine{box-shadow:inset 0 0 0 3px #30A14E!important}html[data-theme="ios"] .k.ktarget::after{box-shadow:none}
+html[data-theme="ios"] .pmain{padding:14px 12px 8px}@media (min-width:700px){html[data-theme="ios"] .pmain{padding:14px 26px 8px}}
+html[data-theme="ios"] .bot{background:none;border:none;gap:8px;padding:4px 6px calc(8px + env(safe-area-inset-bottom));height:clamp(50px,calc(9vh - 10px),72px)}
+html[data-theme="ios"] .bot .undo{border:none;border-radius:99px;font-size:17px;font-weight:600}html[data-theme="ios"] .bot .undo svg path{stroke:var(--lb)!important}
+html[data-theme="ios"] .bot .next.ol{color:#fff;font-family:var(--ft);font-weight:600;font-size:clamp(21px,3.4vh,27px);border-radius:99px;background:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,0) 60%),var(--pc);box-shadow:inset 0 1px .5px rgba(255,255,255,.65),inset 0 -1px .5px rgba(255,255,255,.28),var(--lift)}
+/* changing a dart */
+html[data-theme="ios"] .fix{color:var(--lb)}html[data-theme="ios"] .fx-h small,html[data-theme="ios"] .fx-m b{color:var(--tint)}html[data-theme="ios"] .fx-h button,html[data-theme="ios"] .fx-x button{background:var(--fill);color:var(--tint);border:none;border-radius:99px}
+html[data-theme="ios"] .fx-g button{border:none;border-radius:16px;font-weight:700}html[data-theme="ios"] .fx-g .m1{background:var(--fill);color:var(--lb)}html[data-theme="ios"] .fx-g .m2{background:var(--db);color:#fff}html[data-theme="ios"] .fx-g .m3{background:var(--tr);color:#fff}
+html[data-theme="ios"] .fx-f{background:var(--fill);color:var(--lb);border-radius:18px;font-weight:600}html[data-theme="ios"] .fx-f b,html[data-theme="ios"] .fx-f em{font-weight:700}html[data-theme="ios"] .fx-f em{background:var(--card);color:var(--lb);border-radius:10px}
+html[data-theme="ios"] .dslot.edit,html[data-theme="ios"] .fix .dslot.edit{outline-color:var(--tint)}
+html[data-theme="ios"] #play.fixsel .inp>.kp,html[data-theme="ios"] #play.fixsel .inp>.bpanel{box-shadow:0 0 0 4px var(--tint);border-radius:18px}
+/* sheets and cards that pop up */
+html[data-theme="ios"] .modal{background:rgba(0,0,0,.4)}
+html[data-theme="ios"] .mbox{border-radius:34px;-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%)}
+html[data-theme="ios"] .mhead,html[data-theme="ios"] .mbox:has(.tvpair) .mhead{background:none;border:none;padding:24px 24px 6px}html[data-theme="ios"] .mhead small{color:var(--lb2);letter-spacing:0;font-weight:500;font-size:15px}html[data-theme="ios"] .mhead h3,html[data-theme="ios"] .mhead h3.ol{color:var(--lb);font-size:30px;font-weight:700;letter-spacing:-.03em}
+html[data-theme="ios"] .mbody{padding:10px 24px 16px;font-size:17px;color:var(--lb)}html[data-theme="ios"] .mbody .co{color:var(--lb);font-weight:700}
+html[data-theme="ios"] .mbtns{border:none;gap:10px;padding:8px 18px 18px}html[data-theme="ios"] .mbtns button,html[data-theme="ios"] .mbtns button:last-child{border:none;border-radius:99px;padding:15px 8px;font-size:17px;font-weight:600;background:var(--fill);color:var(--lb)}html[data-theme="ios"] .mbtns button:last-child{background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,0) 60%),var(--red);color:#fff;box-shadow:inset 0 1px .5px rgba(255,255,255,.6)}
+html[data-theme="ios"] .mt td,html[data-theme="ios"] .mt th{border-bottom-color:var(--sep)}html[data-theme="ios"] .mt th{color:var(--lb2)}
+html[data-theme="ios"] .mbox .mheat{border-radius:99px;margin:0 24px 12px;width:auto}
+html[data-theme="ios"] .mhead .brk,html[data-theme="ios"] .mhead .tdf{background:var(--pc);color:#fff;border-radius:99px;letter-spacing:0;padding:5px 14px 6px}html[data-theme="ios"] .mbox .hmgrid.lgsum .hmcell.win b{color:var(--tint)}
+html[data-theme="ios"] .tvpair .tvurl,html[data-theme="ios"] .tvpair .tvstate{background:var(--fill);border:none;border-radius:14px;color:var(--lb)}html[data-theme="ios"] .tvpair .tvstate.on{background:var(--dbk);color:var(--dbf)}html[data-theme="ios"] .tvpair .tvstate.bad{background:var(--trk);color:var(--trf)}
+html[data-theme="ios"] .tvpair .tvgo{background:var(--red);border:none;border-radius:99px;color:#fff;padding:6px 20px}html[data-theme="ios"] .tvpair .tvalt>button{background:var(--fill);border:none;border-radius:99px;color:var(--tint);padding:12px}html[data-theme="ios"] .tvpair input{letter-spacing:.2em!important;font-size:26px!important}html[data-theme="ios"] .tvvoice.on{color:var(--dbf)}
+html[data-theme="ios"] .toast{font-family:var(--ft);font-weight:600;font-size:22px;border-radius:99px;padding:13px 26px;letter-spacing:-.02em}html[data-theme="ios"] .toast.bust{background:var(--tr);color:#fff}html[data-theme="ios"] .toast.ton{background:var(--red);color:#fff}
+html[data-theme="ios"] .banner,html[data-theme="ios"] .cammoved{border-radius:30px;padding:12px 12px 12px 22px;font-weight:600}html[data-theme="ios"] .banner button,html[data-theme="ios"] .cammoved button.go{background:var(--red);color:#fff;border:none;border-radius:99px;padding:11px 20px}html[data-theme="ios"] .cammoved button{border:none;border-radius:99px;background:var(--fill);color:var(--tint)}html[data-theme="ios"] .cammoved b{color:var(--lb)}
+html[data-theme="ios"] .heard{border-radius:99px;padding:10px 18px}
+html[data-theme="ios"] .vcard{border-radius:30px;padding:14px 16px 0 20px}html[data-theme="ios"] .vc-a{color:var(--lb);font-weight:700}html[data-theme="ios"] .vc-b button{border:none;border-radius:50%;background:var(--fill);color:var(--lb)}html[data-theme="ios"] #vcYes{background:#248A3D;color:#fff}
+html[data-theme="ios"] .ccall{border-radius:34px;padding:14px;--ccr:20px}html[data-theme="ios"] .cc-t{color:var(--lb);font-weight:600}html[data-theme="ios"] .cc-t span{color:var(--lb2)}html[data-theme="ios"] .cc-b button{border:none;border-radius:20px;font-weight:700}
+html[data-theme="ios"] .cc-b button.m1{background:var(--key);color:var(--lb);box-shadow:inset 0 0 0 1px var(--sep)}html[data-theme="ios"] .cc-b button.m2{background:var(--db);color:#fff}html[data-theme="ios"] .cc-b button.m3{background:var(--tr);color:#fff}html[data-theme="ios"] .cc-b button.m0{background:var(--fill);color:var(--lb)}html[data-theme="ios"] .cc-b button.pick{outline-color:var(--tint)}
+html[data-theme="ios"] .updbar{border-radius:28px}html[data-theme="ios"] .updbar b{font-weight:700;letter-spacing:0}
+html[data-theme="ios"] .nudge .ntxt b{font-weight:700}
+html[data-theme="ios"] .cele .cl{background:var(--red);border:none;border-radius:99px;padding:.2em .9em;box-shadow:inset 0 1px .5px rgba(255,255,255,.6),var(--lift)}html[data-theme="ios"] .cele b{font-weight:700;color:#fff;letter-spacing:-.03em}
+html[data-theme="ios"] .cele.big{background:color-mix(in srgb,var(--pc) 78%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}html[data-theme="ios"] .cele.big .cl{background:none;box-shadow:none}html[data-theme="ios"] .cele.big b{text-shadow:none}html[data-theme="ios"] .cele.big span{color:#fff;letter-spacing:0;font-weight:600}
+/* the camera screen stays dark, as in the Camera app */
+html[data-theme="ios"] .cf-top{background:#000;border:none;padding-left:16px}html[data-theme="ios"] .cf-top .ttl{color:#fff;font-family:var(--ft);font-size:20px}html[data-theme="ios"] .cf-top button,html[data-theme="ios"] .camsel{background-color:rgba(255,255,255,.16);color:#fff;border:none;border-radius:99px;padding:11px 18px}
+html[data-theme="ios"] .cf-panel{background:#000;border:none;color:#fff}html[data-theme="ios"] .cf-panel select{color:#fff;background-color:rgba(255,255,255,.14)}
+html[data-theme="ios"] .cf-btns button{background:rgba(255,255,255,.16);color:#fff;border:none;border-radius:99px;padding:14px 8px}html[data-theme="ios"] .cf-btns button.go{background:var(--red);color:#fff;font-family:var(--ft);font-size:16px;font-weight:600}html[data-theme="ios"] .cf-btns button.red{background:var(--tr)}
+html[data-theme="ios"] .cf-msg{border:none;border-radius:20px;background:rgba(30,30,32,.7);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}html[data-theme="ios"] .cf-set,html[data-theme="ios"] .cf-visit{color:#D1D1D6}html[data-theme="ios"] .cf-set label{letter-spacing:0;font-size:14px;color:#D1D1D6}html[data-theme="ios"] .offrow button{background:rgba(255,255,255,.16);color:#fff;border:none;border-radius:99px}
+html[data-theme="ios"] .cf-panel .dslot{background:rgba(255,255,255,.14);color:#fff}
+html[data-theme="ios"] #ko .ptop{position:sticky;top:0;z-index:3}
+@media (max-width:699px){html[data-theme="ios"] .board:not(.solo):not(.kboard):not(.crboard) .pmain{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}html[data-theme="ios"] .board:not(.solo) .pn.mir .pmain{align-items:flex-end}html[data-theme="ios"] .board .pinfo{max-width:100%}
+html[data-theme="ios"] .cambar{gap:8px;padding:8px 10px}html[data-theme="ios"] .cthumb{width:80px;flex-basis:80px;height:52px}html[data-theme="ios"] .cambar button{padding:9px 9px;font-size:12px}html[data-theme="ios"] .cstat{font-size:13px}}
+@media (max-width:480px){html[data-theme="ios"] .ptop{gap:6px;padding-left:8px;padding-right:8px}html[data-theme="ios"] .cambtn{flex-basis:40px;height:40px}html[data-theme="ios"] .mpill{height:40px}html[data-theme="ios"] .mpill button{padding:0 8px}}
+@media (orientation:landscape) and (min-width:700px){html[data-theme="ios"] #play>.strip{border-radius:28px}html[data-theme="ios"] #play>.board:not(.kboard):not(.crboard) .pn{border:4px solid transparent!important}
+html[data-theme="ios"] #play>.strip .dslot{border-radius:22px}html[data-theme="ios"] #play>.board.many .pmain{padding:4px 26px 0}html[data-theme="ios"] #play>.board.many .prem{font-size:clamp(44px,min(8vw,11.5vh),120px)}html[data-theme="ios"] #play>.board.many .pppr{padding:2px 0 3px;font-size:16px}html[data-theme="ios"] #play>.fix{margin-bottom:12px}html[data-theme="ios"] #play>.crboard,html[data-theme="ios"] #play>.board{margin-bottom:8px}}
+/* less glass for anyone who asks for it */
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){html[data-theme="ios"]{--glass:var(--card);--sheet:var(--card)}html[data-theme="ios"] #nav,html[data-theme="ios"] .headbtn,html[data-theme="ios"] .cambtn,html[data-theme="ios"] .wizback,html[data-theme="ios"] .mbox,html[data-theme="ios"] .undo{box-shadow:0 0 0 1px var(--lb2)!important}}
+/* === end of liquid glass === */
 </style>
 </head>
 <body>
@@ -899,7 +1142,7 @@ html[data-theme="ukflag"] #home{background:linear-gradient(90deg,transparent cal
   <div class="fp-panel">
     <div class="fp-title"><b class="ol">Darts App</b></div>
     <div class="fp-body">
-      <button id="enterBtn" class="fp-play ol">PLAY</button>
+      <button id="enterBtn" class="fp-play ol">Play</button>
     </div>
   </div>
 </section>
@@ -1030,7 +1273,7 @@ html[data-theme="ukflag"] #home{background:linear-gradient(90deg,transparent cal
 
 
   <div class="hbody hidden" id="vSettings">
-    <div class="gcard"><div class="glabel">Colours</div><div id="themeSeg"><div class="flabel">Classic</div><div class="seg2 tgrp"><button data-v="villa">Claret and Blue</button><button data-v="blues">Royal Blue</button><button data-v="redgold">Red and Gold</button><button data-v="rednavy">Red and Navy</button><button data-v="irish">Irish</button><button data-v="ukflag">Union Jack</button></div><div class="flabel">Flair</div><div class="seg2 tgrp"><button data-v="lime">Lime</button><button data-v="neon">Neon</button><button data-v="snake">Snakeskin</button><button data-v="bling">Bling</button><button data-v="dutch">Dutch Orange</button><button data-v="ice">Ice Blue</button><button data-v="pink">Pink Palace</button><button data-v="tartan">Tartan</button></div><div class="flabel">Venues</div><div class="seg2 tgrp"><button data-v="oche">Oche Classic</button><button data-v="stage">Stage Lights</button><button data-v="baize">Snooker Hall</button><button data-v="chalk">Chalk</button><button data-v="champs">Paddy’s</button><button data-v="arena">TV</button><button data-v="board">Dartboard</button></div><div class="flabel">Retro and fun</div><div class="seg2 tgrp"><button data-v="arcade">Arcade</button><button data-v="ceefax">Teletext</button><button data-v="bull">Bullseye</button><button data-v="xmas">Christmas</button><button data-v="coral">Coral Coast</button><button data-v="retro">Retro 80s</button></div></div></div>
+    <div class="gcard"><div class="glabel">Colours</div><div id="themeSeg"><div class="flabel">iOS</div><div class="seg2 tgrp"><button data-v="ios">Liquid Glass</button></div><div class="flabel">Classic</div><div class="seg2 tgrp"><button data-v="villa">Claret and Blue</button><button data-v="blues">Royal Blue</button><button data-v="redgold">Red and Gold</button><button data-v="rednavy">Red and Navy</button><button data-v="irish">Irish</button><button data-v="ukflag">Union Jack</button></div><div class="flabel">Flair</div><div class="seg2 tgrp"><button data-v="lime">Lime</button><button data-v="neon">Neon</button><button data-v="snake">Snakeskin</button><button data-v="bling">Bling</button><button data-v="dutch">Dutch Orange</button><button data-v="ice">Ice Blue</button><button data-v="pink">Pink Palace</button><button data-v="tartan">Tartan</button></div><div class="flabel">Venues</div><div class="seg2 tgrp"><button data-v="oche">Oche Classic</button><button data-v="stage">Stage Lights</button><button data-v="baize">Snooker Hall</button><button data-v="chalk">Chalk</button><button data-v="champs">Paddy’s</button><button data-v="arena">TV</button><button data-v="board">Dartboard</button></div><div class="flabel">Retro and fun</div><div class="seg2 tgrp"><button data-v="arcade">Arcade</button><button data-v="ceefax">Teletext</button><button data-v="bull">Bullseye</button><button data-v="xmas">Christmas</button><button data-v="coral">Coral Coast</button><button data-v="retro">Retro 80s</button></div></div></div>
     <div class="gcard">
       <div class="glabel">Caller</div>
       <div class="lrow"><span>Caller voice<small>scores and finishes read out</small></span><button class="tog" id="voiceToggle" aria-label="Caller voice"></button></div>
@@ -1199,7 +1442,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let toastT;function toast(msg,cls='',ms=1500){const t=$('#toast');t.textContent=msg;t.className='toast show '+cls;clearTimeout(toastT);toastT=setTimeout(()=>t.className='toast',ms)}
-const FONT='"Zilla Slab",Rockwell,Georgia,serif',FONTD='"Alfa Slab One",Rockwell,Georgia,serif';
+let FONT='"Zilla Slab",Rockwell,Georgia,serif',FONTD='"Alfa Slab One",Rockwell,Georgia,serif';
+const FONTS0=[FONT,FONTD],FONTS_IOS=['-apple-system,system-ui,sans-serif','ui-rounded,-apple-system,system-ui,sans-serif'];// drawn boards and charts use the system font in Liquid Glass
 // empty dart slot: a plain bullseye outline
 const DART_SVG=`<svg class="bullo" viewBox="0 0 24 24" fill="none" stroke-width="1.6" aria-hidden="true" style="stroke:var(--gold)"><circle cx="12" cy="12" r="10.6"/><circle cx="12" cy="12" r="6.4"/><circle cx="12" cy="12" r="2.4"/></svg>`;
 const multName=m=>['MISS','SINGLE','DOUBLE','TREBLE'][m];
@@ -2439,7 +2683,7 @@ function tvNextCall(){const el=$('#tvCall'),t=TVS.calls.shift();if(t==null){el.c
    Every few minutes (and when the app comes back to the front) it reads the small version.json published next to
    the app. If a newer version is live it shows a banner that reloads into it. It waits until you're off the game
    screen so it never covers the keypad; a game in progress is saved and can be resumed. */
-const APP_VERSION='3.0.1',APP_DATE='21 Dec 2026';
+const APP_VERSION='3.1.0',APP_DATE='21 Dec 2026';
 const verNum=v=>String(v||'').split('.').map(n=>parseInt(n)||0);
 const verNewer=(a,b)=>{const x=verNum(a),y=verNum(b);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 let updVer=null,updLast=0;
@@ -3990,9 +4234,11 @@ renderMusic();
 
 /* ================= COLOUR SCHEMES ================= */
 const THEME={cur:store.get('dartsapp.theme','villa')};
-function applyTheme(t){t=({'green': 'lime', '49ers': 'redgold', 'gunners': 'rednavy', 'pally': 'stage', 'vapor': 'bull'})[t]||t;THEME.cur=['villa','chalk','neon','irish','redgold','ukflag','rednavy','coral','lime','snake','bling','dutch','ice','pink','tartan','retro','oche','stage','baize','arcade','ceefax','bull','xmas','champs','arena','board'].includes(t)?t:(t==='blues'?'blues':'villa');document.documentElement.dataset.theme=THEME.cur;store.set('dartsapp.theme',THEME.cur);try{tvSoon()}catch{}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=TC('black');$$('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===THEME.cur));try{if(typeof renderStats==='function'&&!$('#vStats').classList.contains('hidden'))renderStats()}catch{}}
+function applyTheme(t){t=({'green': 'lime', '49ers': 'redgold', 'gunners': 'rednavy', 'pally': 'stage', 'vapor': 'bull'})[t]||t;THEME.cur=['villa','chalk','neon','irish','redgold','ukflag','rednavy','coral','lime','snake','bling','dutch','ice','pink','tartan','retro','oche','stage','baize','arcade','ceefax','bull','xmas','champs','arena','board','ios'].includes(t)?t:(t==='blues'?'blues':'villa');document.documentElement.dataset.theme=THEME.cur;[FONT,FONTD]=THEME.cur==='ios'?FONTS_IOS:FONTS0;store.set('dartsapp.theme',THEME.cur);try{tvSoon()}catch{}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=TC(THEME.cur==='ios'?'bg':'black');$$('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===THEME.cur));try{if(typeof renderStats==='function'&&!$('#vStats').classList.contains('hidden'))renderStats()}catch{}}
 $$('#themeSeg button').forEach(b=>b.onclick=()=>applyTheme(b.dataset.v));
 applyTheme(THEME.cur);
+// Liquid Glass follows the device's light or dark setting: keep the bar round the page in step
+try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(THEME.cur==='ios')applyTheme('ios')})}catch{}
 
 /* ================= FRONT PAGE ================= */
 function leaveSplash(tab){const sp=$('#splash');setHome(tab||'play');window.scrollTo(0,0);requestAnimationFrame(fitAll);sp.classList.add('go');setTimeout(()=>{sp.classList.add('hidden');sp.classList.remove('go')},450)}
