@@ -1636,3 +1636,62 @@ test.describe('3.0: bigger dart boxes and changing darts', () => {
     expect(strip).not.toContain('edit');
   });
 });
+
+test.describe('3.1: Liquid Glass', () => {
+  const pick = (p) => p.evaluate(() => applyTheme('ios'));
+  const css = (p, q, k) => p.locator(q).first().evaluate((e, k) => getComputedStyle(e)[k], k);
+
+  test('it can be picked, is remembered, follows light and dark, and reaches the TV', async ({ page: p }) => {
+    await p.emulateMedia({ colorScheme: 'light' });
+    await openApp(p);
+    await p.locator('#nav button[data-v="settings"]').click();
+    await p.locator('#themeSeg button[data-v="ios"]').click();
+    await expect(p.locator('#themeSeg button[data-v="ios"]')).toHaveClass(/on/);
+    await p.reload();
+    await expect(p.locator('html')).toHaveAttribute('data-theme', 'ios');
+    const bar = () => p.evaluate(() => document.querySelector('meta[name=theme-color]').content);
+    expect(await css(p, '#home', 'backgroundColor')).toBe('rgb(242, 242, 247)');
+    expect(await bar()).toBe('#F2F2F7');
+    await p.emulateMedia({ colorScheme: 'dark' });
+    expect(await css(p, '#home', 'backgroundColor')).toBe('rgb(0, 0, 0)');
+    await expect.poll(bar).toBe('#000');
+    await p.evaluate(() => localStorage.clear());
+    await p.goto(page('tv.html'));
+    await p.evaluate(() => new BroadcastChannel('dartsapp-tv').postMessage({ k: 'snap', id: 'x' + Math.random(), t: Date.now(), live: false, th: 'ios' }));
+    await expect(p.locator('html')).toHaveAttribute('data-theme', 'ios');
+  });
+
+  test('every tab can be reached, and the tab bar never covers the main button', async ({ page: p }) => {
+    await openApp(p);
+    await pick(p);
+    for (const [v, q] of [['practice', '#vPractice'], ['stats', '#vStats'], ['chart', '#vChart'], ['settings', '#vSettings'], ['play', '#vPlay']]) {
+      await p.locator(`#nav button[data-v="${v}"]`).click();
+      await expect(p.locator(q)).toBeVisible();
+    }
+    await p.locator('#modeSeg button[data-v="x01"]').click();
+    const [a, b] = [await p.locator('#wizNext').boundingBox(), await p.locator('#nav').boundingBox()];
+    expect(a.y + a.height <= b.y || b.y + b.height <= a.y).toBe(true);
+  });
+
+  test('the scores fit their cards and the whole keypad is on screen', async ({ page: p }) => {
+    await startGame(p);
+    await pick(p);
+    await p.evaluate(() => { addDart(mkDart(20, 3)); renderPlay(); });
+    const r = await p.evaluate(() => {
+      const b = (e) => e.getBoundingClientRect(), H = innerHeight, W = innerWidth;
+      return { out: [...document.querySelectorAll('#kp .k, #nextBtn, #undoBtn')].filter((e) => e.offsetWidth).filter((e) => b(e).bottom > H + 1 || b(e).right > W + 1 || b(e).left < -1).length,
+        cut: [...document.querySelectorAll('.pn')].filter((n) => { const a = b(n), s = b(n.querySelector('.prem')); return s.left < a.left || s.right > a.right || s.bottom > a.bottom; }).length };
+    });
+    expect(r).toEqual({ out: 0, cut: 0 });
+  });
+
+  test('the colours are only for this theme', async ({ page: p }) => {
+    await startGame(p);
+    const look = () => p.evaluate(() => ['.k.t', '.k.d', '.pn.on', '#nextBtn', '.ptop', '.prem'].map((q) => { const c = getComputedStyle(document.querySelector(q)); return [c.backgroundColor, c.color, c.borderRadius, c.fontFamily].join('|'); }));
+    const before = await look();
+    await pick(p);
+    expect(await look()).not.toEqual(before);
+    await p.evaluate(() => applyTheme('villa'));
+    expect(await look()).toEqual(before);
+  });
+});
