@@ -1641,7 +1641,7 @@ test.describe('3.1: Liquid Glass', () => {
   const pick = (p) => p.evaluate(() => applyTheme('ios'));
   const css = (p, q, k) => p.locator(q).first().evaluate((e, k) => getComputedStyle(e)[k], k);
 
-  test('it can be picked, is remembered, follows light and dark, and reaches the TV', async ({ page: p }) => {
+  test('it can be picked, is remembered, stays light on a dark device, and reaches the TV', async ({ page: p }) => {
     await p.emulateMedia({ colorScheme: 'light' });
     await openApp(p);
     await p.locator('#nav button[data-v="settings"]').click();
@@ -1653,12 +1653,25 @@ test.describe('3.1: Liquid Glass', () => {
     expect(await css(p, '#home', 'backgroundColor')).toBe('rgb(242, 242, 247)');
     expect(await bar()).toBe('#F2F2F7');
     await p.emulateMedia({ colorScheme: 'dark' });
-    expect(await css(p, '#home', 'backgroundColor')).toBe('rgb(0, 0, 0)');
-    await expect.poll(bar).toBe('#000');
+    expect(await css(p, '#home', 'backgroundColor')).toBe('rgb(242, 242, 247)');
+    expect(await bar()).toBe('#F2F2F7');
     await p.evaluate(() => localStorage.clear());
     await p.goto(page('tv.html'));
     await p.evaluate(() => new BroadcastChannel('dartsapp-tv').postMessage({ k: 'snap', id: 'x' + Math.random(), t: Date.now(), live: false, th: 'ios' }));
     await expect(p.locator('html')).toHaveAttribute('data-theme', 'ios');
+    expect(await css(p, 'body', 'backgroundColor')).toBe('rgb(242, 242, 247)');
+  });
+
+  test('every game has its own symbol, and the chosen game is tinted', async ({ page: p }) => {
+    await openApp(p);
+    await pick(p);
+    await p.locator('#nav button[data-v="play"]').click();
+    const icons = await p.locator('#modeSeg .gi').evaluateAll((l) => l.map((e) => { const s = getComputedStyle(e, '::before'); return s.maskImage || s.webkitMaskImage; }));
+    expect(icons.every((i) => i.startsWith('url("data:image/svg+xml'))).toBe(true);
+    expect(new Set(icons).size).toBe(9);
+    await p.locator('#modeSeg button[data-v="bobs"]').click();
+    await expect.poll(() => css(p, '#modeSeg button[data-v="bobs"]', 'backgroundColor')).toBe('rgb(227, 239, 255)');
+    expect(await css(p, '#modeSeg button[data-v="x01"]', 'backgroundColor')).toBe('rgb(255, 255, 255)');
   });
 
   test('every tab can be reached, and the tab bar never covers the main button', async ({ page: p }) => {
