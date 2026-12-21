@@ -772,6 +772,7 @@ test.describe('voice fixes', () => {
         yes: k('yes'), cancel: k('cancel'), total: k('one hundred and forty'), add: k('add treble twenty'),
         chat1: k('I had twenty quid on that'), chat2: k('pass me a drink'), chat3: k('treble'), four: k('twenty twenty twenty twenty'),
         split: k('treble 25'),
+        trouble: k('trouble twenty'), trebble: k('dart two trebble nineteen'), tripple: k('tripple 18'), dubble: k('dubble twenty'),
       };
     });
     expect(r).toEqual({
@@ -779,6 +780,7 @@ test.describe('voice fixes', () => {
       fix2: 'fix:T19@1', fix2b: 'fix:D16@1', last: 'fix:5@last', was: 'fix:T20@last', no: 'no+:D8',
       undo: 'undo', back: 'undo', next: 'next', yes: 'yes', cancel: 'no', total: 'total:140', add: 'add:T20',
       chat1: 'bad', chat2: 'bad', chat3: 'bad', four: 'bad', split: 'add:T20,5',
+      trouble: 'add:T20', trebble: 'fix:T19@1', tripple: 'add:T18', dubble: 'add:D20',
     });
   });
 
@@ -1078,6 +1080,25 @@ test.describe('2.36: theme names and thicker chalk', () => {
     await p.evaluate(() => applyTheme('villa'));
     expect(await w()).toEqual([0, 0, 0]);
   });
+});
+
+test('voice: hands-free acts on the words as soon as they hold still, and only once', async ({ page: p }) => {
+  await p.addInitScript(() => {
+    window.SpeechRecognition = window.webkitSpeechRecognition = class { start() { window.__rec = this; } stop() {} abort() {} };
+  });
+  await startGame(p);
+  await p.locator('#micBtn').click();
+  const say = (t, fin) => p.evaluate(([t, fin]) => { const alt = [{ transcript: t }]; alt.isFinal = fin;
+    window.__rec.onresult({ resultIndex: 0, results: [alt] }); }, [t, fin]);
+  await say('dart', false);
+  await say('dart two', false);
+  await p.waitForTimeout(500);
+  await expect(p.locator('#vcard')).toBeHidden();          // "dart two" is only half a fix: wait for the rest
+  await say('treble twenty', false);
+  await expect(p.locator('#vcA')).toHaveText('T20', { timeout: 1000 });
+  await say('treble twenty', true);                        // the final result of the same words isn't scored twice
+  await expect(p.locator('#vcard')).toBeHidden({ timeout: 3000 });
+  expect((await x01(p)).rem[0]).toBe(441);
 });
 
 test.describe('2.37: celebrate a ton, a three-dart finish, a bull and a treble 20', () => {
