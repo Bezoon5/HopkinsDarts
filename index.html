@@ -897,9 +897,8 @@ html[data-theme="ukflag"] #home{background:linear-gradient(90deg,transparent cal
 html[data-theme="ios"]{--fd:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,"Inter",Roboto,sans-serif;--ft:-apple-system,system-ui,"Inter",Roboto,sans-serif;
 --red:#0071E3;--red2:#2C2C2E;--red3:#2C2C2E;--gold:#5EB0FF;--goldl:#5EB0FF;--goldd:#8E8E93;--black:#1C1C1E;--char:#2C2C2E;--char2:#3A3A3C;--cream:#FFFFFF;--cream2:#F2F2F7;--mute:var(--lb2);--rule:var(--sep);--sub1:var(--lb2);--sub2:var(--lb2);--sub3:var(--lb2);--olin:transparent;--dbl:#248A3D;--treb:#D70015;--gold-rgb:94,176,255;--black-rgb:28,28,30;--goldl-rgb:94,176,255;
 --p1:#0071E3;--p2:#8944AB;--p3:#C93400;--p4:#00788F;--pc:var(--p1);--tr:#D70015;--db:#248A3D;--spring:cubic-bezier(.3,1.35,.5,1)}
-/* light or dark, as the device is set */
+/* always light, whatever the device is set to (Bezoon, 3.1.1); only the TV and the camera screen are dark */
 html[data-theme="ios"]{color-scheme:light;--bg:#F2F2F7;--card:#FFF;--card2:#F2F2F7;--lb:#000;--ink:#000;--lb2:#636369;--fill:rgba(120,120,128,.16);--thumb:#FFF;--sep:rgba(60,60,67,.2);--tint:#005BB5;--glass:rgba(255,255,255,.6);--sheet:rgba(250,250,252,.88);--rim:inset 0 1px .5px #fff,inset 0 -1px .5px rgba(255,255,255,.7),inset 0 0 0 .5px rgba(0,0,0,.09);--lift:0 8px 28px rgba(0,0,0,.16);--trf:#B3000F;--dbf:#1B7431;--trk:rgba(255,59,48,.2);--dbk:rgba(52,199,89,.24);--key:#FFF;--wash:30%}
-@media (prefers-color-scheme:dark){html[data-theme="ios"]{color-scheme:dark;--bg:#000;--card:#1C1C1E;--card2:#2C2C2E;--lb:#FFF;--ink:#FFF;--lb2:#A6A6AD;--fill:rgba(120,120,128,.32);--thumb:#636366;--sep:rgba(120,120,128,.36);--tint:#5EB0FF;--glass:rgba(44,44,48,.62);--sheet:rgba(34,34,38,.86);--rim:inset 0 1px .5px rgba(255,255,255,.34),inset 0 -1px .5px rgba(255,255,255,.12),inset 0 0 0 .5px rgba(255,255,255,.16);--lift:0 8px 28px rgba(0,0,0,.42);--trf:#FF8A84;--dbf:#5FE07E;--trk:rgba(255,69,58,.3);--dbk:rgba(48,209,88,.24);--key:#3A3A3C;--wash:42%}}
 html[data-theme="ios"] *{text-transform:none!important}
 html[data-theme="ios"] .ol,html[data-theme="ios"] .olg,html[data-theme="ios"] .ols{color:var(--lb);text-shadow:none;font-weight:700;letter-spacing:-.02em}
 html[data-theme="ios"] .fd{font-weight:700}
@@ -4238,8 +4237,6 @@ const THEME={cur:store.get('dartsapp.theme','villa')};
 function applyTheme(t){t=({'green': 'lime', '49ers': 'redgold', 'gunners': 'rednavy', 'pally': 'stage', 'vapor': 'bull'})[t]||t;THEME.cur=['villa','chalk','neon','irish','redgold','ukflag','rednavy','coral','lime','snake','bling','dutch','ice','pink','tartan','retro','oche','stage','baize','arcade','ceefax','bull','xmas','champs','arena','board','ios'].includes(t)?t:(t==='blues'?'blues':'villa');document.documentElement.dataset.theme=THEME.cur;[FONT,FONTD]=THEME.cur==='ios'?FONTS_IOS:FONTS0;store.set('dartsapp.theme',THEME.cur);try{tvSoon()}catch{}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=TC(THEME.cur==='ios'?'bg':'black');$$('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===THEME.cur));try{if(typeof renderStats==='function'&&!$('#vStats').classList.contains('hidden'))renderStats()}catch{}}
 $$('#themeSeg button').forEach(b=>b.onclick=()=>applyTheme(b.dataset.v));
 applyTheme(THEME.cur);
-// Liquid Glass follows the device's light or dark setting: keep the bar round the page in step
-try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(THEME.cur==='ios')applyTheme('ios')})}catch{}
 
 /* ================= FRONT PAGE ================= */
 function leaveSplash(tab){const sp=$('#splash');setHome(tab||'play');window.scrollTo(0,0);requestAnimationFrame(fitAll);sp.classList.add('go');setTimeout(()=>{sp.classList.add('hidden');sp.classList.remove('go')},450)}

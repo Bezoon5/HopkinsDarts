@@ -1641,7 +1641,7 @@ test.describe('3.1: Liquid Glass', () => {
   const pick = (p) => p.evaluate(() => applyTheme('ios'));
   const css = (p, q, k) => p.locator(q).first().evaluate((e, k) => getComputedStyle(e)[k], k);
 
-  test('it can be picked, is remembered, follows light and dark, and reaches the TV', async ({ page: p }) => {
+  test('it can be picked, is remembered, stays light on a dark device, and reaches the TV', async ({ page: p }) => {
     await p.emulateMedia({ colorScheme: 'light' });
     await openApp(p);
     await p.locator('#nav button[data-v="settings"]').click();
@@ -1653,8 +1653,8 @@ test.describe('3.1: Liquid Glass', () => {
     expect(await css(p, '#home', 'backgroundColor')).toBe('rgb(242, 242, 247)');
     expect(await bar()).toBe('#F2F2F7');
     await p.emulateMedia({ colorScheme: 'dark' });
-    expect(await css(p, '#home', 'backgroundColor')).toBe('rgb(0, 0, 0)');
-    await expect.poll(bar).toBe('#000');
+    expect(await css(p, '#home', 'backgroundColor')).toBe('rgb(242, 242, 247)');
+    expect(await bar()).toBe('#F2F2F7');
     await p.evaluate(() => localStorage.clear());
     await p.goto(page('tv.html'));
     await p.evaluate(() => new BroadcastChannel('dartsapp-tv').postMessage({ k: 'snap', id: 'x' + Math.random(), t: Date.now(), live: false, th: 'ios' }));
