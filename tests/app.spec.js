@@ -298,7 +298,7 @@ test.describe('colour schemes', () => {
     await expect(p.locator('#themeSeg button[data-v="bull"]')).toHaveClass(/on/);
   });
 
-  test('World Champs can be picked, is remembered and reaches the TV', async ({ page: p }) => {
+  test('Paddy’s can be picked, is remembered and reaches the TV', async ({ page: p }) => {
     await openApp(p);
     await p.evaluate(() => applyTheme('champs'));
     await expect(p.locator('html')).toHaveAttribute('data-theme', 'champs');
@@ -1038,8 +1038,8 @@ test.describe('2.34: break of throw, and calling the leg, set and match', () => 
   });
 });
 
-test.describe('2.34: Championship theme, and no yellow with white on World Champs', () => {
-  test('Championship can be picked, is remembered and reaches the TV', async ({ page: p }) => {
+test.describe('2.34: TV theme, and no yellow with white on Paddy’s', () => {
+  test('the TV theme can be picked, is remembered and reaches the TV', async ({ page: p }) => {
     await openApp(p);
     await p.evaluate(() => applyTheme('arena'));
     await expect(p.locator('#themeSeg button[data-v="arena"]')).toHaveClass(/on/);
@@ -1051,11 +1051,31 @@ test.describe('2.34: Championship theme, and no yellow with white on World Champ
     await expect(p.locator('html')).toHaveAttribute('data-theme', 'arena');
   });
 
-  test('World Champs lettering has a dark edge, never white with yellow', async ({ page: p }) => {
+  test('Paddy’s lettering has a dark edge, never white with yellow', async ({ page: p }) => {
     await startGame(p);
     await p.evaluate(() => applyTheme('champs'));
     const r = await p.evaluate(() => [...document.querySelectorAll('.ol, .pname, .stripcap')].filter((e) => e.offsetWidth).map((e) => { const c = getComputedStyle(e); return { c: c.color, sh: c.textShadow }; }));
     expect(r.length).toBeGreaterThan(3);
     for (const x of r) { expect(x.c).not.toBe('rgb(255, 255, 255)'); expect(x.sh).not.toMatch(/rgb\(255, (255, 255|229, 0)\)/); }
+  });
+});
+
+test.describe('2.36: theme names and thicker chalk', () => {
+  test('the picker says Paddy’s and TV, and saved choices still work', async ({ page: p }) => {
+    await openApp(p);
+    await expect(p.locator('#themeSeg button[data-v="champs"]')).toHaveText('Paddy’s');
+    await expect(p.locator('#themeSeg button[data-v="arena"]')).toHaveText('TV');
+  });
+
+  test('Chalk lettering is thickened, small print and other themes are not', async ({ page: p }) => {
+    await startGame(p);
+    const w = () => p.evaluate(() => ['.prem', '.k', '.k small, .ptitle small'].map((q) => { const e = document.querySelector(q); return e ? parseFloat(getComputedStyle(e).webkitTextStrokeWidth) : 0; }));
+    await p.evaluate(() => applyTheme('chalk'));
+    const c = await w();
+    expect(c[0]).toBeGreaterThan(1);
+    expect(c[1]).toBeGreaterThan(0.3);
+    expect(c[2]).toBe(0);
+    await p.evaluate(() => applyTheme('villa'));
+    expect(await w()).toEqual([0, 0, 0]);
   });
 });

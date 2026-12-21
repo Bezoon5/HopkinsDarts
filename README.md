@@ -35,7 +35,7 @@ What it does
 	•	Twenty-four colour schemes, in groups: switch under Colours in Settings (the gear). Claret and Blue is the default.
 	•	Classic: Claret and Blue, Royal Blue, Red and Gold, Red and Navy, Irish, Union Jack
 	•	Flair: Lime, Neon, Snakeskin (snake scales and rainbow doubles), Bling (gold shimmer and a crown), Dutch Orange, Ice Blue (frosted cards), Pink Palace, Tartan
-	•	Venues: Oche Classic (mahogany, brass and cream), Stage Lights (spotlights on deep red and black), Snooker Hall (baize green, walnut and gold), Chalk (chalk on a blackboard), World Champs (championship green, bright yellow, black and white), Dartboard (board black and cream, red and green ring stripes, and a bold sans font like the board numbers)
+	•	Venues: Oche Classic (mahogany, brass and cream), Stage Lights (spotlights on deep red and black), Snooker Hall (baize green, walnut and gold), Chalk (chalk on a blackboard), Paddy’s (championship green, bright yellow and black), TV (slate, light blue and purple, with clean rounded lettering), Dartboard (board black and cream, red and green ring stripes, and a bold sans font like the board numbers)
 	•	Retro and fun: Arcade, Teletext, Bullseye (game-show blue, yellow, red and white), Christmas (with falling snow), Coral Coast (coral, violet, lagoon and tangerine with a sunset sky), Retro 80s
 
 Works offline: once opened with internet, the app keeps a copy and plays without Wi-Fi.
@@ -58,7 +58,7 @@ Darts App has no accounts, adverts, analytics or cookies, and nothing is uploade
 - **Clear next player** (2.33): once a visit is in (three darts, a bust or the darts pulled), the strip shows it as done with a bar saying who throws next. The last visit can still be tapped to fix until the next dart, with or without the camera. While the camera waits for darts to come out, Next means "darts out", never three misses for the next player.
 - **Auto re-calibrate** (2.33): if the board or camera gets knocked, the camera spots the slide, checks it twice on an empty board, moves the calibration with it and lines the rings up again by itself. If it can't be sure, the "Camera has moved" box asks as before.
 - **Leg, set and match calls, and break of throw** (2.34): the caller says which leg or set was won ("Game shot, and the second leg"). In two-player X01, a leg won by the player who didn't throw first is called as a break of throw. The TV shows it on the game shot graphic and in that player's score box until the next dart.
-- **Championship colours** (2.34): slate, light blue and purple with clean rounded lettering, under Settings, Colours, Venues. World Champs now has all-yellow lettering with a dark edge.
+- **TV colours** (2.34, first called Championship): slate, light blue and purple with clean rounded lettering, under Settings, Colours, Venues. Paddy’s (first called World Champs) has all-yellow lettering with a dark edge.
 - **Camera scoring:** video is processed on the device and never leaves it, unless you choose to save or share a test clip.
 - **Voice scoring:** uses the browser's own speech recognition. Depending on the browser, Apple or Google may process the audio to turn it into text.
 - **Fonts** load from Google Fonts when online, which lets Google see that a device opened the page.
