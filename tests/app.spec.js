@@ -1708,3 +1708,46 @@ test.describe('3.1: Liquid Glass', () => {
     expect(await look()).toEqual(before);
   });
 });
+
+test.describe('3.2: TV theme from the TV photos', () => {
+  const send = (p, d) => p.evaluate((d) => { d.id = 'x' + Math.random(); d.t = Date.now(); new BroadcastChannel('dartsapp-tv').postMessage(d); }, d);
+  const koHtml = (p) => p.evaluate(() => {
+    const x = (a, b, w, ra, rb) => ({ a, b, w, ra, rb });
+    const k = { id: 'k1', game: 'x01', o: { start: 501, legs: 3, sets: 1 }, players: ['Dave Shaw', 'Sue', 'Anna', 'Mick'], rounds: [[x('Dave Shaw', 'Sue', 'Dave Shaw', 3, 1), x('Anna', 'Mick', null)], [x(null, null)]] };
+    koFlow(k); return koHTML(k, true);
+  });
+
+  test('the winner is a white bar with dark lettering, and the surname is the bold part', async ({ page: p }) => {
+    await openApp(p);
+    const html = await koHtml(p);
+    await p.goto(page('tv.html'));
+    await send(p, { k: 'snap', live: true, th: 'arena', title: 'Knockout', ko: { html, champ: null, league: false } });
+    const w = p.locator('.kpl.w').first();
+    await expect(w).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+    await expect(w).toHaveCSS('color', 'rgb(27, 29, 37)');
+    await expect(w.locator('span')).toHaveText('Dave Shaw');
+    await expect(w.locator('.fn')).toHaveText('Dave');
+    await expect(p.locator('.kpl.l').first()).toHaveCSS('opacity', '1');
+  });
+
+  test('the knockout leaves the TV when a match starts', async ({ page: p }) => {
+    await startGame(p);
+    const html = await koHtml(p);
+    const snap = await p.evaluate(() => Object.assign(tvSnap(), { live: true }));
+    await p.goto(page('tv.html'));
+    await send(p, { k: 'snap', live: true, title: 'Knockout', ko: { html, champ: null, league: false } });
+    await expect(p.locator('#tvBoard .bracket')).toBeVisible();
+    await send(p, snap);
+    await expect(p.locator('#bc')).toBeVisible();
+    await expect(p.locator('#tvBoard')).toBeHidden();
+  });
+
+  test('a long champion name fits on the TV', async ({ page: p }) => {
+    await p.goto(page('tv.html'));
+    await send(p, { k: 'snap', live: true, th: 'arena', title: 'Knockout', ko: { html: '', champ: 'Christopher Montgomery-Smith', league: false } });
+    await expect(p.locator('#tvWinName')).toBeVisible();
+    const b = await p.locator('#tvWinName').boundingBox();
+    expect(b.x).toBeGreaterThanOrEqual(0);
+    expect(b.x + b.width).toBeLessThanOrEqual(p.viewportSize().width);
+  });
+});
