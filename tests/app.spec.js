@@ -437,6 +437,7 @@ test.describe('share the app', () => {
   test('Settings shows a QR code for the app and a share link', async ({ page: p }) => {
     await openApp(p);
     await p.evaluate(() => setHome('settings'));
+    await p.locator('#setList [data-p="backup"]').click();
     await p.locator('#shareQR').click();
     await expect(p.locator('#qrBig svg')).toBeVisible();
     await expect(p.locator('#mbox .qrurl')).toContainText('index.html');
@@ -1443,6 +1444,7 @@ test.describe('close calls near a wire', () => {
     await openApp(p);
     expect(await p.evaluate(() => [closeMode(null, true), closeMode(null, false), closeMode('often', false)])).toEqual(['normal', 'never', 'often']);
     await p.locator('#nav button[data-v="settings"]').click();
+    await p.locator('#setList [data-p="scoring"]').click();
     await expect(p.locator('#setClose .on')).toHaveText('Normal');
     await p.locator('#setClose button[data-v="often"]').click();
     expect(await p.evaluate(() => closeMargin(0, 130))).toBe(3);
@@ -1657,6 +1659,7 @@ test.describe('3.1: Liquid Glass', () => {
     await p.emulateMedia({ colorScheme: 'light' });
     await openApp(p);
     await p.locator('#nav button[data-v="settings"]').click();
+    await p.locator('#setList [data-p="colours"]').click();
     await p.locator('#themeSeg button[data-v="ios"]').click();
     await expect(p.locator('#themeSeg button[data-v="ios"]')).toHaveClass(/on/);
     await p.reload();
@@ -2087,6 +2090,7 @@ test.describe('highlights', () => {
   test('the switch and the lowest finish are remembered', async ({ page: p }) => {
     await openApp(p);
     await p.evaluate(() => setHome('settings'));
+    await p.locator('#setList [data-p="scoring"]').click();
     await p.locator('#setHlMin button[data-v="130"]').click();
     await p.locator('#setHl').click();
     await expect(p.locator('#setHlMin')).toBeHidden();
@@ -2201,6 +2205,7 @@ test.describe('4.1: the Rows game screen', () => {
     await expect(p.locator('#board .rdial')).toBeVisible();
     await expect(p.locator('#kp .krw')).toBeVisible();
     await p.evaluate(() => goHome('settings'));
+    await p.locator('#setList [data-p="scoring"]').click();
     await expect(p.locator('#setScr .on')).toHaveText('Rows');
     await p.locator('#setScr button[data-v="classic"]').click();
     await p.reload();
@@ -2393,4 +2398,73 @@ test('rows: the bottom keys fill their row and the keypad gets most of the scree
   expect(Math.abs(r.krm - r.miss)).toBeLessThan(1);
   expect(r.gap).toBeLessThan(20);
   if (r.tall) { expect(r.dial).toBeLessThan(r.h * 0.2); expect(r.row).toBeGreaterThan(r.h * 0.034); }
+});
+
+test.describe('4.3: a shorter Settings page', () => {
+  const open = (p, pg) => p.locator(`#setList [data-p="${pg}"]`).click();
+
+  test('each row opens its group, Back returns, and the gear always starts at the first page', async ({ page: p }) => {
+    await openApp(p);
+    const gear = p.locator('#nav button[data-v="settings"]');
+    await gear.click();
+    for (const id of ['#voiceToggle', '#voiceVol']) await expect(p.locator(id)).toBeVisible();
+    const pages = await p.locator('#setList [data-p]').evaluateAll((l) => l.map((e) => e.dataset.p));
+    expect(pages).toEqual(['colours', 'caller', 'scoring', 'players', 'backup', 'about']);
+    expect(await p.locator('.setpg').evaluateAll((l) => l.map((e) => e.dataset.p))).toEqual(pages);
+    for (const pg of pages) {
+      await open(p, pg);
+      await expect(p.locator('#setMain')).toBeHidden();
+      await expect(p.locator('.setpg:visible')).toHaveCount(1);
+      await expect(p.locator('#setTitle')).toHaveText(await p.locator(`.setpg[data-p="${pg}"]`).getAttribute('data-t'));
+      expect(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await p.locator('#setBack').click();
+      await expect(p.locator('#setMain')).toBeVisible();
+    }
+    await open(p, 'about');
+    await gear.click();
+    await expect(p.locator('#setMain')).toBeVisible();
+    await p.locator('#setTvBtn').click();
+    await expect(p.locator('#modal')).toBeVisible();
+  });
+
+  test('the rows say what is chosen now, and a change shows on the way back', async ({ page: p }) => {
+    await openApp(p);
+    await p.evaluate(() => { setVoice(true); setHome('settings'); });
+    await expect(p.locator('#ssCall')).toHaveText('Automatic voice, on this device');
+    await p.locator('#voiceToggle').click();
+    await expect(p.locator('#ssCall')).toHaveText('Caller off');
+    await expect(p.locator('#ssScore')).toHaveText('Rows, keypad, close calls normal');
+    await open(p, 'scoring');
+    await p.locator('#setInput button[data-v="board"]').click();
+    await p.locator('#setClose button[data-v="never"]').click();
+    await p.locator('#setBack').click();
+    await expect(p.locator('#ssScore')).toHaveText('Rows, board picture, close calls never');
+    await open(p, 'players');
+    await p.locator('#setWalk').click();
+    await p.locator('#setBack').click();
+    await expect(p.locator('#ssPl')).toContainText('walk-ons off');
+  });
+
+  test('the backup link on the Stats tab opens the backup page', async ({ page: p }) => {
+    await openApp(p);
+    await p.evaluate(() => { setHome('stats'); document.querySelector('#stToSet').click(); });
+    await expect(p.locator('#stBackup')).toBeVisible();
+  });
+
+  test('colours used last are at the top, without the ones only tried', async ({ page: p }) => {
+    await openApp(p);
+    const recent = () => p.locator('#themeRec button').evaluateAll((l) => l.map((e) => e.dataset.v));
+    await p.evaluate(() => setHome('settings'));
+    await open(p, 'colours');
+    await expect(p.locator('#themeRec')).toBeHidden();
+    await p.locator('#themeSeg button[data-v="neon"]').click();
+    await p.locator('#themeSeg button[data-v="arena"]').click();
+    await p.locator('#setBack').click();
+    await expect(p.locator('#ssCol')).toHaveText('TV');
+    await open(p, 'colours');
+    expect(await recent()).toEqual(['arena', 'villa']);
+    await p.locator('#themeRec button[data-v="villa"]').click();
+    await expect(p.locator('html')).toHaveAttribute('data-theme', 'villa');
+    await expect(p.locator('#themeRec .on')).toHaveText('Claret and Blue');
+  });
 });
